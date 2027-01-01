@@ -1,5 +1,5 @@
 {
-  "updated": "2027-01-01T22:03:53+00:00",
+  "updated": "2027-01-01T22:31:53+00:00",
   "runs": [
     {
       "id": "TND-L05-Outpost",
@@ -8,43 +8,93 @@
       "status": "Mission passed",
       "scenes": [
         {
+          "id": "follow-reverse-image",
+          "title": "Chase · backing up after turning",
+          "note": "Ares, timed from the same starting view. D-pad on PSX and full stick on PAL50. The N64 turns farther over the same interval.",
+          "kind": "image",
+          "updated": 1798842059999,
+          "psx": "comparisons/psx/follow-reverse.png?v=232b054fcef6",
+          "pal50": "comparisons/pal50/follow-reverse.png?v=1c4ab4934760",
+          "pal60": null
+        },
+        {
+          "id": "follow-turn-image",
+          "title": "Chase · turning right",
+          "note": "Ares, timed from the same starting view. D-pad on PSX and full stick on PAL50. The N64 turns farther over the same interval.",
+          "kind": "image",
+          "updated": 1798842059966,
+          "psx": "comparisons/psx/follow-turn.png?v=1eeaa5b784f8",
+          "pal50": "comparisons/pal50/follow-turn.png?v=dd7bec6d2031",
+          "pal60": null
+        },
+        {
+          "id": "follow-settle-image",
+          "title": "Chase · slowing down",
+          "note": "Ares, timed from the same starting view. D-pad on PSX and full stick on PAL50. The N64 turns farther over the same interval.",
+          "kind": "image",
+          "updated": 1798842059949,
+          "psx": "comparisons/psx/follow-settle.png?v=7b52dbaffcb7",
+          "pal50": "comparisons/pal50/follow-settle.png?v=76174556f200",
+          "pal60": null
+        },
+        {
+          "id": "follow-moving-image",
+          "title": "Chase · one second forward",
+          "note": "Ares, timed from the same starting view. D-pad on PSX and full stick on PAL50. The N64 turns farther over the same interval.",
+          "kind": "image",
+          "updated": 1798842059931,
+          "psx": "comparisons/psx/follow-moving.png?v=6f117b186ea5",
+          "pal50": "comparisons/pal50/follow-moving.png?v=8fa1122fa8e7",
+          "pal60": null
+        },
+        {
+          "id": "follow-stride-image",
+          "title": "Chase · first half second",
+          "note": "Ares, timed from the same starting view. D-pad on PSX and full stick on PAL50. The N64 turns farther over the same interval.",
+          "kind": "image",
+          "updated": 1798842059913,
+          "psx": "comparisons/psx/follow-stride.png?v=0a9402838e49",
+          "pal50": "comparisons/pal50/follow-stride.png?v=dc753dddd5f8",
+          "pal60": null
+        },
+        {
           "id": "lens-chase-image",
           "title": "Camera · normal view",
-          "note": "Camera candidate d4ce03de in Ares. Both players are stationary at the start. R1 on PSX and R on PAL50. The PSX camera also received a short pitch input before release.",
+          "note": "Camera candidate 6b20b0c6 in Ares. Both players are stationary at the start. R1 on PSX and R on PAL50. The PSX camera also received a short pitch input before release.",
           "kind": "image",
-          "updated": 1798841007909,
+          "updated": 1798842059894,
           "psx": "comparisons/psx/lens-chase.png?v=6140fa23d170",
-          "pal50": "comparisons/pal50/lens-chase.png?v=c6b23472cd68",
+          "pal50": "comparisons/pal50/lens-chase.png?v=0e37f4fa28ab",
           "pal60": null
         },
         {
           "id": "lens-push-image",
           "title": "Camera · entering manual aim",
-          "note": "Camera candidate d4ce03de in Ares. Both players are stationary at the start. R1 on PSX and R on PAL50. The PSX camera also received a short pitch input before release.",
+          "note": "Camera candidate 6b20b0c6 in Ares. Both players are stationary at the start. R1 on PSX and R on PAL50. The PSX camera also received a short pitch input before release.",
           "kind": "image",
-          "updated": 1798841007894,
+          "updated": 1798842059877,
           "psx": "comparisons/psx/lens-push.png?v=bb522221bc08",
-          "pal50": "comparisons/pal50/lens-push.png?v=0b01d89242dd",
+          "pal50": "comparisons/pal50/lens-push.png?v=6af477c5907f",
           "pal60": null
         },
         {
           "id": "lens-aim-image",
           "title": "Camera · first-person aim",
-          "note": "Camera candidate d4ce03de in Ares. Both players are stationary at the start. R1 on PSX and R on PAL50. The PSX camera also received a short pitch input before release.",
+          "note": "Camera candidate 6b20b0c6 in Ares. Both players are stationary at the start. R1 on PSX and R on PAL50. The PSX camera also received a short pitch input before release.",
           "kind": "image",
-          "updated": 1798841007877,
+          "updated": 1798842059860,
           "psx": "comparisons/psx/lens-aim.png?v=62f31178ba4b",
-          "pal50": "comparisons/pal50/lens-aim.png?v=799c2dac712f",
+          "pal50": "comparisons/pal50/lens-aim.png?v=5b72026713db",
           "pal60": null
         },
         {
           "id": "lens-back-image",
           "title": "Camera · back to third person",
-          "note": "Camera candidate d4ce03de in Ares. Both players are stationary at the start. R1 on PSX and R on PAL50. The PSX camera also received a short pitch input before release.",
+          "note": "Camera candidate 6b20b0c6 in Ares. Both players are stationary at the start. R1 on PSX and R on PAL50. The PSX camera also received a short pitch input before release.",
           "kind": "image",
-          "updated": 1798841007862,
+          "updated": 1798842059844,
           "psx": "comparisons/psx/lens-back.png?v=54dbc8a2583f",
-          "pal50": "comparisons/pal50/lens-back.png?v=4c90bc11a2f0",
+          "pal50": "comparisons/pal50/lens-back.png?v=ba9c17f03272",
           "pal60": null
         },
         {
@@ -692,16 +742,16 @@
   ],
   "board": {
     "done": [
-      "Camera candidate d4ce03de · R moves into first person and the stick turns the view under a centred sight. In Ares a high shot missed and two aimed shots dropped the first guard. Release restored the chase view.",
+      "Outpost 6b20b0c6 · Full controller replay from briefing to ski finish and restart in Ares. The average was 24.58 FPS and the slowest one-second window was 10.99 FPS. Peak memory was 7,110,832 bytes.",
+      "Ski preparation · The doors lead into a short letterboxed run, mountain sunrise and ski reveal. The race clock starts when control returns.",
+      "Combat · All 20 sentry posts registered alerts, five guards descended on ropes and three ski opponents attacked during the replay.",
+      "Camera · Five new PSX and PAL50 pairs follow the first steps, stop, turn and reverse. Full stick input still turns the camera farther than the PSX D-pad.",
+      "Camera build 6b20b0c6 · R moves into first person and the stick turns the view under a centred sight. In Ares a high shot missed and two aimed shots dropped the first guard. Release restored the chase view.",
       "Equipment and movement candidate · Removed the double scale on both weapon meshes. Sidesteps cover 18 units per tick versus 27 forward. Guards now use the scenery fog range.",
-      "Ski pursuit · Three ski guards can pursue and swing their poles. C-Left and C-Right counter on the corresponding side. Both jumps, the finish and restart passed in Ares with controller input only.",
-      "Transport · Guards descend on ropes with their rifles stowed. The third reinforcement carries the card. A separate run verified the departure.",
-      "Visibility · Extended terrain and scenery drawing through the fog range. Added slope checks for the camera and clearance around roofs and wings. Both tower climbs passed.",
-      "Mission build f884c883 · PAL50 in Ares averaged 24.70 FPS on foot and 24.79 FPS on skis. The combined average was 24.72 FPS, compared with 24.79 before. The lowest one-second window was 17.48 FPS. The change in peak memory was +300.1 KiB.",
-      "Movement · The PAL50 build passed all eight directions in Ares. Seven new PSX comparisons show sidesteps, reversing and diagonal steps on the snowfield. Crouching adapts those leg movements to a lower stance."
+      "Ski pursuit · Three ski guards can pursue and swing their poles. C-Left and C-Right counter on the corresponding side. Both jumps, the finish and restart passed in Ares with controller input only."
     ],
     "todo": [
-      "Test the new camera, manual shots, weapon proportions, sideways speed and character fog through a full mission before replacing this build.",
+      "Compare turn speed, weapon alignment and guard poses with the disc at both towers. Check the radar explosion, continues and spatial mix in the next build.",
       "Review the low panel on the near building, tank supports and distant gaps behind the truck against the original terrain.",
       "Check smoke banding over the helipad, the guard’s descent pose under the transport and the hard edge across the ski slope. Check how the rope meets the hand as the camera moves.",
       "Compare the helicopter path and blade speed with PSX footage. The flight follows a straight line between the two saved waypoints.",
