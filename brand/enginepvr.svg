@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 76" role="img" aria-label="EnginePVR">
+<title>EnginePVR</title>
+<g transform="translate(5,6) skewX(-12)">
+<path fill="#ff7040" d="M14 2h59L59 15H14zM14 25h44L44 38H14zM14 48h60L60 61H14z"/>
+<path fill="#ffd09b" d="M14 2l16 13H14zm0 23 16 13H14zm0 23 16 13H14z"/>
+<path fill="#ff470e" d="M64 20h12L57 38H45z"/>
+</g>
+<g transform="translate(83,51) skewX(-12)" font-family="Arial,Helvetica,sans-serif" font-weight="900" font-size="41" letter-spacing="-2">
+<text fill="#f5f7ff">Engine</text><text fill="#ff8043" x="130">PVR</text>
+</g></svg>
