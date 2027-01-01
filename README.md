@@ -1,6 +1,6 @@
-# Tomorrow Never Dies · Unofficial homebrew project
+# Tomorrow Never Dies 64 · Unofficial homebrew project
 
-[Compare Military Outpost in Ares](https://rain2591.github.io/Outpost-Progress/) · [Latest test status](status.json)
+[Compare Military Outpost in Ares](https://rain2591.github.io/) · [Latest test status](status.json)
 
 Use the side-by-side view or the slider to compare PSX and N64 PAL50 captures. The arrow keys change scenes. Space plays or pauses the synchronized, silent rifle clips.
 

@@ -148,8 +148,12 @@ header .feed{margin-left:auto}
 .tech{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:16px 0 24px}
 .tech article{padding:16px;background:var(--panel);border:1px solid var(--edge);border-radius:10px}
 .tech p{margin-bottom:0}
-.credits{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:center;justify-items:center;gap:clamp(7px,3vw,52px);padding:clamp(16px,3vw,38px) 4%;background:#000}
-.credits div{width:100%;max-width:185px}
+.credits{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.66fr) repeat(3,minmax(0,1fr));align-items:center;justify-items:center;gap:clamp(7px,3vw,52px);padding:clamp(16px,3vw,38px) 4%;background:#000}
+.credits a{display:grid;align-items:center;width:100%;max-width:185px;min-height:44px}
+.credits a:hover{filter:brightness(1.25)}
+.credits a:focus-visible{outline:2px solid var(--mint);outline-offset:3px}
+#vectra{scroll-margin-top:5rem}
+@media(max-width:540px){.credits{gap:5px;padding-inline:2%}}
 .credits svg,.credits img{display:block;width:100%;height:auto;font-family:Arial,sans-serif}
 .credits img{max-width:72%;margin:auto;filter:contrast(1.35)}
 @media(max-width:760px){.tech{grid-template-columns:1fr}header .identity{flex-basis:100%}header .feed{width:100%;justify-content:space-between}}
@@ -202,9 +206,9 @@ header .feed{margin-left:auto}
 <div id="boardGrid">
 <details id="milestoneStatus"><summary>Milestones <b>A · B · C</b></summary>
 <ul>
-<li><strong>A · Models and animation</strong><br>A1 passed the geometry audit. A2 has 21 guard poses checked offline. In-game animation matching remains open.</li>
-<li><strong>B · Access and camera</strong><br>B1 passed all four armour pickups. B2 kept the player visible on the stairs. The PSX camera angle and drum damage still need matching.</li>
-<li><strong>C · Timing and interaction</strong><br>C1 measured 7.00 s to the gate on PAL50 versus 8.27–8.52 s on PSX. C2 still needs the reach and gate timing checked.</li>
+<li><strong>A · Models and animation</strong><br>A1 checked 266 placements and separated the tower walkways from the visible stairs. A2 added guard poses. The tower guard model still needs checking against the disc.</li>
+<li><strong>B · Access and camera</strong><br>B1 verified all four armour pickups and a medkit after three hits on the snowfield drum. B2 checked both stair flights. The camera angle still differs from the PlayStation view.</li>
+<li><strong>C · Timing and interaction</strong><br>C1 moved the gate prompt closer to the fence. It appears after 8.35 seconds of walking, within the 8.26–8.51 second PSX observation window. C2 shows the hand reaching for the gate and returning.</li>
 </ul></details>
 <details><summary>Completed <b id="doneCount"></b></summary><ul id="doneList"></ul></details>
 <details><summary>Still to do <b id="todoCount"></b></summary><ul id="todoList"></ul></details>
@@ -253,26 +257,33 @@ header .feed{margin-left:auto}
 <section class="project">
 <div class="eyebrow">Project history</div>
 <h2>From TWINE to Tomorrow Never Dies</h2>
-<p>Our starting point was <a href="https://github.com/CipherNovaa/twine-pc">CipherNovaa’s native PC port of The World Is Not Enough</a>. That project decompiled the PlayStation game and rebuilt it in C for PC. Our TWINE N64 project then adapted the renderer, asset conversion tools and playback systems for Nintendo 64.</p>
-<p>Tomorrow Never Dies 64 reuses that work for a third-person game. Military Outpost is our first end-to-end test. It takes the player from the mission briefing through the security gate and radar strike to a downhill ski escape.</p>
+<p>This project began with the PlayStation version of <em>The World Is Not Enough</em> (TWINE). <a href="https://github.com/CipherNovaa/twine-pc">CipherNovaa’s PC port</a> rebuilt the game in C from its decompiled PlayStation code so it could run natively on a PC.</p>
+<p>For TWINE N64, we adapted that work to the Nintendo 64. We built tools to convert levels and textures, draw scenes within the console’s memory limits and keep briefing videos in sync with their sound.</p>
+<p>Tomorrow Never Dies 64 reuses those tools for a different challenge. The camera follows Bond, so you can see him reach for a gate, fire on the move and trade his boots for skis. Military Outpost is our first end-to-end test, from the briefing to the downhill escape.</p>
 <div class="eyebrow">Inside the port</div>
 <h2>How Military Outpost runs</h2>
 <div class="tech">
-<article><h3>libdragon / RDK</h3><p>The Reality Development Kit provides the N64 build tools, controller input, display and audio mixer. The PAL50 build draws at 320 × 240 in 16-bit colour. A separate 20 Hz clock controls movement.</p></article>
+<article><h3>libdragon / RDK</h3><p>The Reality Development Kit provides the N64 build tools, controller input, display and audio mixer. We’re using 320 × 240 in 16-bit colour for initial game logic and build testing. Once those checks are complete, we’ll move to higher resolutions and test how each affects frame pacing on N64.</p></article>
 <article><h3>Tiny3D</h3><p>The converter packs PlayStation geometry into vertex buffers and indexed textures. Tiny3D uses the N64 signal processor to transform geometry. The display processor draws the textured triangles. The camera skips batches outside its view.</p></article>
 <article><h3>Engine64</h3><p>Eight layers of falling snow share a wind simulation adapted from Engine64. Each layer carries some of its previous motion into the next update. A small fixed pool stores player and guard footprints as they cross the snow.</p></article>
-<article><h3>Vectra Space</h3><p>The shared TWINE engine has stereo profiles for headphones and speakers. Military Outpost currently uses its own stereo mix. Guard shots shift between left and right and fade with distance. The Vectra profile selector remains outside this build.</p></article>
+<article><h3>Positional audio</h3><p>The shared TWINE engine offers Vectra Space listening profiles for headphones and speakers. Military Outpost currently uses its own stereo mix. Turn away from a guard and the shot shifts between channels. Move farther away and it gets quieter.</p></article>
 </div>
+<h2 id="vectra">Vectra by Rain2591 Softworks</h2>
+<p>Rain2591 Softworks built Vectra for macOS to help Nintendo 64 developers prepare sound and video. It lets you listen to a converted clip, check its size and try it in a small test ROM before putting it into a game.</p>
+<p><strong>Vectra Vox</strong> handles dialogue, music and sound effects. You can inspect a waveform, compare the original with the encoded audio and group clips into sound banks.</p>
+<p><strong>Vectra Vision</strong> prepares full-motion video such as mission briefings. A standalone playback test lets you check whether a cut, a voice or an explosion stays in sync with the picture.</p>
+<p><strong>Vectra Space</strong> creates a virtual surround effect from stereo recordings. It keeps the output to two channels, so developers can test the sense of space over headphones or a pair of speakers.</p>
 <h2>What has changed</h2>
 <p><strong>Controls and camera.</strong> Analogue movement, strafing and manual aim work alongside a chase camera that lifts when fences or watchtower walls get in the way. The weapon arm moves independently of the running stride.</p>
 <p><strong>Scenery and animation.</strong> The importer preserves thin geometry and restores texture coordinates across page boundaries. Snow retains detail under the pink pools of light, fires cast a warm glow, and ski poses blend as the player turns and jumps.</p>
 <p><strong>Sound and video.</strong> The briefing uses TWINE’s MPEG-1 playback with WAV64 sound. Audio timing drives the picture. Replays in Ares check the briefing, pickups, radar strike and escape using normal controller inputs.</p>
 </section>
 <div class="credits" aria-label="Development technology">
-<div aria-label="libdragon / RDK"><svg viewBox="0 0 200 56" role="img"><title>libdragon / RDK</title><path fill="#ff704b" d="M5 42L13 16 33 4 26 17 50 12 39 24 47 35 30 30 20 44 26 32 14 37 8 50Z"/><path fill="#fff" d="M24 21l11-2-6 5Z"/><text x="57" y="26" fill="#fff" font-size="26" font-weight="700">libdragon</text><text x="58" y="47" fill="#ff9568" font-size="17" letter-spacing="6" font-weight="800">RDK</text></svg></div>
-<div><svg viewBox="0 0 190 56" role="img"><title>Vectra</title><path fill="#70ead4" d="M0 9H12L28 38 43 9H54L29 53Z"/><path fill="#2c98bc" d="M17 9H38L28 29Z"/><text x="61" y="38" font-size="28" font-weight="800" font-style="italic" fill="white" letter-spacing="1">VECTRA</text></svg></div>
-<div><img src="tiny3d.png" alt="Tiny3D"></div>
-<div><svg viewBox="0 0 200 56" role="img"><title>Engine64</title><g transform="skewX(-13)" fill="#ffaa3b"><path d="M13 8H53V18H13ZM13 23H44V33H13ZM13 38H53V48H13Z"/><text x="59" y="38" font-size="30" font-weight="900" fill="#fff">Engine<tspan fill="#ffaa3b">64</tspan></text></g></svg></div>
+<a aria-label="libdragon" href="https://github.com/DragonMinded/libdragon"><svg viewBox="0 0 200 56" role="img"><title>libdragon</title><path fill="#ff704b" d="M5 42L13 16 33 4 26 17 50 12 39 24 47 35 30 30 20 44 26 32 14 37 8 50Z"/><path fill="#fff" d="M24 21l11-2-6 5Z"/><text x="57" y="37" fill="#fff" font-size="26" font-weight="700">libdragon</text></svg></a>
+<a aria-label="Reality Development Kit" href="https://github.com/n64brew/realitydevkit"><svg viewBox="0 0 120 56" role="img"><title>Reality Development Kit</title><text x="60" y="41" text-anchor="middle" fill="#ff9568" font-size="38" letter-spacing="4" font-weight="900">RDK</text></svg></a>
+<a aria-label="About Vectra" href="#vectra"><svg viewBox="0 0 190 56" role="img"><title>Vectra</title><path fill="#70ead4" d="M0 9H12L28 38 43 9H54L29 53Z"/><path fill="#2c98bc" d="M17 9H38L28 29Z"/><text x="61" y="38" font-size="28" font-weight="800" font-style="italic" fill="white" letter-spacing="1">VECTRA</text></svg></a>
+<a aria-label="Tiny3D" href="https://github.com/HailToDodongo/tiny3d"><img src="tiny3d.png" alt="Tiny3D"></a>
+<a aria-label="Engine64" href="https://github.com/zoncabe/engine64"><svg viewBox="0 0 200 56" role="img"><title>Engine64</title><g transform="skewX(-13)" fill="#ffaa3b"><path d="M13 8H53V18H13ZM13 23H44V33H13ZM13 38H53V48H13Z"/><text x="59" y="38" font-size="30" font-weight="900" fill="#fff">Engine<tspan fill="#ffaa3b">64</tspan></text></g></svg></a>
 </div>
 </main>
 <footer><span>Ares · 4:3 presentation</span><span>← → Change scene &nbsp; / &nbsp; Space Play or pause</span></footer>
