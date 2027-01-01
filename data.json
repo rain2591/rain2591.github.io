@@ -1,5 +1,5 @@
 {
-  "updated": "2027-01-01T23:00:21+00:00",
+  "updated": "2027-01-01T23:06:40+00:00",
   "runs": [
     {
       "id": "TND-L05-Outpost",
@@ -450,7 +450,7 @@
         {
           "id": "gate-open-image",
           "title": "Gate open",
-          "note": "USA disc in Ares and PAL50. The first security gate slides left. Camera distance and opening phase differ.",
+          "note": "Both frames are about 2.8 seconds after the gate button. The camera and player alignment still differ.",
           "kind": "image",
           "updated": 1798840357795,
           "psx": "comparisons/psx/gate-open.png?v=5a6fcacbf931",
