@@ -330,7 +330,7 @@ header .feed{margin-left:auto}
 <p>Tomorrow Never Dies 64 reuses those tools for a different challenge. The camera follows Bond, so you can see him reach for a gate, fire on the move and trade his boots for skis. Military Outpost is our first end-to-end test, from the briefing to the downhill escape.</p>
 <div class="eyebrow">Inside the port</div>
 <h2>How Military Outpost runs</h2>
-<p><strong>Measured in Ares.</strong> PAL50 in Ares averaged 24.79 FPS on foot and 24.77 FPS on skis. The combined average was 24.79 FPS, compared with 24.75 before. The lowest one-second window was 13.59 FPS. The counter tracks framebuffer changes during play. Physical N64 performance still needs testing.</p>
+<p><strong>Measured in Ares.</strong> PAL50 in Ares averaged 24.70 FPS on foot and 24.79 FPS on skis. The combined average was 24.72 FPS, compared with 24.79 before. The lowest one-second window was 17.48 FPS. The counter tracks framebuffer changes during play. Physical N64 performance still needs testing.</p>
 <div class="tech">
 <article><h3>libdragon / RDK</h3><p>The Reality Development Kit provides the N64 build tools, controller input, display and audio mixer. We’re using 320 × 240 in 16-bit colour for initial game logic and build testing. Once those checks are complete, we’ll move to higher resolutions and test how each affects frame pacing on N64.</p></article>
 <article><h3>Tiny3D</h3><p>The converter packs PlayStation geometry into vertex buffers and indexed textures. Tiny3D uses the N64 signal processor to transform geometry. The display processor draws the textured triangles. Nearby trees use shared 3D trunks and branches. At a distance the renderer switches to the original mesh. The collision shape stays fixed.</p></article>
