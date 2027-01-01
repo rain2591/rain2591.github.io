@@ -137,6 +137,13 @@ header{gap:12px}.feed{font-size:10px;gap:2px 10px}#updated{display:none}
 #news strong{color:var(--mint)}
 #board .counter{letter-spacing:.03em}
 @media(max-width:850px){#boardGrid{grid-template-columns:1fr}#news{gap:4px 10px}}
+#changes{margin:24px 0;border-top:1px solid var(--edge);padding-top:18px}
+#changes .row{flex-wrap:wrap}
+#changePair{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+#changePair figure{margin:0;min-width:0}
+#changePair img{width:100%;aspect-ratio:4/3;display:block;background:black;border-radius:8px}
+#changePair figcaption{margin:10px 0;color:var(--mint)}
+@media(max-width:680px){#changePair{grid-template-columns:1fr}}
 header{gap:10px;flex-wrap:wrap;padding:9px 0}
 header .identity{flex:1 1 490px;max-width:815px;min-width:0}
 .identity svg{display:block;width:100%;height:auto;overflow:visible}
@@ -220,7 +227,7 @@ header .feed{margin-left:auto}
 <ul>
 <li><strong>A · Models and animation</strong><br>A1 checked 266 placements and separated the tower walkways from the visible stairs. The mission archive lists one guard rig. Check the alternate tower rig, player sidesteps and static ski sentries.</li>
 <li><strong>B · Access and camera</strong><br>B1 verified all four armour pickups and a medkit after three hits on the snowfield drum. B2 checked both stair flights. Check camera clipping as the player crosses the gate and confirm how many hits the second drum takes on PlayStation.</li>
-<li><strong>C · Timing and interaction</strong><br>C1 moved the gate prompt closer to the fence. It appears after 8.35 seconds of walking, within the 8.26–8.51 second PSX observation window. A straight approach still puts the player in front of the fixed fence. The gate comparison shows PSX at 2.8 seconds and PAL50 at 4 seconds after the button press.</li>
+<li><strong>C · Timing and interaction</strong><br>C1 moved the gate prompt closer to the fence. It appears after 8.35 seconds of walking, within the 8.26–8.51 second PSX observation window. A straight approach still puts the player in front of the fixed fence. The gate frames now show both views about 2.8 seconds after the button press.</li>
 </ul></details>
 <details><summary>Completed <b id="doneCount"></b></summary><ul id="doneList"></ul></details>
 <details><summary>Still to do <b id="todoCount"></b></summary><ul id="todoList"></ul></details>
@@ -307,6 +314,13 @@ header .feed{margin-left:auto}
 }
 </script>
 </section>
+<section id="changes" hidden>
+<div class="row"><h3>Military Outpost · N64 build comparison</h3>
+<select id="changeSelect" aria-label="N64 comparison scene"></select></div>
+<div id="changePair">
+<figure><figcaption class="counter">Before · PAL50</figcaption><img id="changeOld" width="640" style="height:auto" alt=""></figure>
+<figure><figcaption class="counter">Tree and camera update · PAL50</figcaption><img id="changeNew" width="640" style="height:auto" alt=""></figure>
+</div></section>
 <section id="logSection" hidden><div class="row"><h3>Run logs</h3><span class="counter">Newest first · <span class="interval">Refresh every 30 Mins</span></span></div><div id="logs"></div></section>
 <section class="project">
 <div class="eyebrow">Project history</div>
@@ -316,9 +330,10 @@ header .feed{margin-left:auto}
 <p>Tomorrow Never Dies 64 reuses those tools for a different challenge. The camera follows Bond, so you can see him reach for a gate, fire on the move and trade his boots for skis. Military Outpost is our first end-to-end test, from the briefing to the downhill escape.</p>
 <div class="eyebrow">Inside the port</div>
 <h2>How Military Outpost runs</h2>
+<p><strong>Measured in Ares.</strong> PAL50 in Ares averaged 24.75 FPS on foot and 24.77 FPS on skis. The combined average was 24.75 FPS, compared with 24.86 before. The lowest one-second window was 15.92 FPS. The counter tracks framebuffer changes during play. Physical N64 performance still needs testing.</p>
 <div class="tech">
 <article><h3>libdragon / RDK</h3><p>The Reality Development Kit provides the N64 build tools, controller input, display and audio mixer. We’re using 320 × 240 in 16-bit colour for initial game logic and build testing. Once those checks are complete, we’ll move to higher resolutions and test how each affects frame pacing on N64.</p></article>
-<article><h3>Tiny3D</h3><p>The converter packs PlayStation geometry into vertex buffers and indexed textures. Tiny3D uses the N64 signal processor to transform geometry. The display processor draws the textured triangles. The camera skips batches outside its view.</p></article>
+<article><h3>Tiny3D</h3><p>The converter packs PlayStation geometry into vertex buffers and indexed textures. Tiny3D uses the N64 signal processor to transform geometry. The display processor draws the textured triangles. Nearby trees use shared 3D trunks and branches. At a distance the renderer switches to the original mesh. The collision shape stays fixed.</p></article>
 <article><h3>Engine64</h3><p>Eight layers of drifting snow and sparks from explosions share a motion calculation adapted from Engine64. Sparks arc under gravity and slow as they travel. Tiny3D draws the flash, flames and smoke at the point of impact. A small fixed pool stores player and guard footprints as they cross the snow.</p></article>
 <article><h3>Positional audio</h3><p>The shared TWINE engine offers Vectra Space listening profiles for headphones and speakers. Military Outpost currently uses its own stereo mix. Turn away from a guard and the shot shifts between channels. Move farther away and it gets quieter.</p></article>
 </div>
@@ -604,6 +619,22 @@ function projectBoard(data){
  for(const id of ['done','todo']){
   set(id+'Count',data[id].length);
   $(id+'List').replaceChildren(...data[id].map(text=>make('li','',text)));
+ }
+ const pairs=data.changes||[],picker=$('changeSelect');
+ $('changes').hidden=!pairs.length;
+ if(pairs.length){
+  const selected=picker.value;
+  picker.replaceChildren(...pairs.map(pair=>new Option(pair.title,pair.title)));
+  if(pairs.some(pair=>pair.title===selected))picker.value=selected;
+  picker.onchange=()=>{
+   const pair=pairs[picker.selectedIndex];
+   for(const [id,key] of [['changeOld','before'],['changeNew','after']]){
+    const img=$(id);
+    img.alt=pair.title+' · '+key;
+    if(img.getAttribute('src')!==pair[key])img.src=pair[key];
+   }
+  };
+  picker.onchange();
  }
 
 }
