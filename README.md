@@ -1,5 +1,7 @@
 # Tomorrow Never Dies 64 · Unofficial homebrew project
 
+[Watch the Military Outpost proof of concept](https://rain2591.github.io/Outpost-Progress/#playthrough) · Silent 4:3 gameplay from Ares with six chapter buttons.
+
 [Compare Military Outpost in Ares](https://rain2591.github.io/) · [Latest test status](status.json)
 
 Use the side-by-side view or the slider to compare PSX and N64 PAL50 captures. The arrow keys change scenes. Space plays or pauses the synchronized, silent rifle clips.

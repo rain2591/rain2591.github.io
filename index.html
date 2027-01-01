@@ -157,6 +157,18 @@ header .feed{margin-left:auto}
 .credits svg,.credits img{display:block;width:100%;height:auto;font-family:Arial,sans-serif}
 .credits img{max-width:72%;margin:auto;filter:contrast(1.35)}
 @media(max-width:760px){.tech{grid-template-columns:1fr}header .identity{flex-basis:100%}header .feed{width:100%;justify-content:space-between}}
+
+#playthrough{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(18px,4vw,56px);align-items:center;margin:24px auto;padding:clamp(12px,2vw,26px);border:1px solid var(--edge);border-radius:14px;background:var(--panel);scroll-margin-top:16px}
+#session-player{display:block;width:100%;height:auto;aspect-ratio:4/3;background:#000;border-radius:6px}
+#playthrough h2{font-size:clamp(24px,2.5vw,38px)}
+#playthrough p{margin:12px 0;max-width:56ch;color:#c1ccd7}
+#playthrough nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:18px 0}
+#playthrough button{text-align:left;background:#11151b;padding:10px}
+#playthrough button:hover,#playthrough button[aria-current]{border-color:var(--mint);background:#1c2a2b}
+#playthrough time{font:12px var(--mono);color:var(--mint);margin-right:10px}
+#playthrough a{color:var(--mint);font-size:14px}
+@media(max-width:850px){#playthrough{grid-template-columns:1fr;max-width:680px}}
+@media(max-width:480px){#playthrough nav{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -206,9 +218,9 @@ header .feed{margin-left:auto}
 <div id="boardGrid">
 <details id="milestoneStatus"><summary>Milestones <b>A · B · C</b></summary>
 <ul>
-<li><strong>A · Models and animation</strong><br>A1 checked 266 placements and separated the tower walkways from the visible stairs. A2 added guard poses. The tower guard model still needs checking against the disc.</li>
-<li><strong>B · Access and camera</strong><br>B1 verified all four armour pickups and a medkit after three hits on the snowfield drum. B2 checked both stair flights. The camera angle still differs from the PlayStation view.</li>
-<li><strong>C · Timing and interaction</strong><br>C1 moved the gate prompt closer to the fence. It appears after 8.35 seconds of walking, within the 8.26–8.51 second PSX observation window. C2 shows the hand reaching for the gate and returning.</li>
+<li><strong>A · Models and animation</strong><br>A1 checked 266 placements and separated the tower walkways from the visible stairs. The mission archive lists one guard rig. Check the alternate tower rig, player sidesteps and static ski sentries.</li>
+<li><strong>B · Access and camera</strong><br>B1 verified all four armour pickups and a medkit after three hits on the snowfield drum. B2 checked both stair flights. Check camera clipping as the player crosses the gate and confirm how many hits the second drum takes on PlayStation.</li>
+<li><strong>C · Timing and interaction</strong><br>C1 moved the gate prompt closer to the fence. It appears after 8.35 seconds of walking, within the 8.26–8.51 second PSX observation window. A straight approach still puts the player in front of the fixed fence. The gate comparison shows PSX at 2.8 seconds and PAL50 at 4 seconds after the button press.</li>
 </ul></details>
 <details><summary>Completed <b id="doneCount"></b></summary><ul id="doneList"></ul></details>
 <details><summary>Still to do <b id="todoCount"></b></summary><ul id="todoList"></ul></details>
@@ -253,6 +265,48 @@ header .feed{margin-left:auto}
 <div class="caption"><p id="sceneNote"></p><div class="nav"><button id="prev" title="Previous scene (left arrow)" aria-label="Previous scene" disabled>←</button><button id="next" title="Next scene (right arrow)" aria-label="Next scene" disabled>→</button></div></div>
 </div>
 <section><div class="row"><h3>Scenes · Newest first</h3><span class="counter" id="total"></span></div><div id="gallery" aria-label="Scene gallery"></div></section>
+<section id="selected-videos"><div class="row"><h3>Selected videos</h3></div><section id="playthrough" aria-labelledby="session-title">
+  <video id="session-player" controls playsinline muted preload="none" width="640" height="480"
+         aria-label="Military Outpost gameplay from the snowfield to mission complete"
+         poster="selected-videos/outpost-pal50/outpost.jpg" src="selected-videos/outpost-pal50/outpost.mp4"></video>
+  <div>
+    <div class="eyebrow">Proof of concept · PAL50 · Ares</div>
+    <h2 id="session-title">Military Outpost playthrough</h2>
+    <p>Watch the N64 test build from the first firefight to the downhill escape. An automated replay uses standard controller inputs throughout, without route assistance.</p>
+    <div class="counter">3:45 · 4:3 · Silent recording</div>
+    <nav aria-label="Playthrough chapters"><button type="button" data-start="0"><time>0:00</time>Snowfield</button><button type="button" data-start="14"><time>0:14</time>PDA</button><button type="button" data-start="25"><time>0:25</time>Security gate</button><button type="button" data-start="46"><time>0:46</time>Helicopter</button><button type="button" data-start="131"><time>2:11</time>Radar strike</button><button type="button" data-start="168"><time>2:48</time>Ski escape</button></nav>
+    <a href="selected-videos/outpost-pal50/outpost.mp4" target="_blank" rel="noopener">Open video in a new tab ↗</a>
+  </div>
+</section>
+<script>
+{
+ const panel=document.getElementById('playthrough');
+ const player=document.getElementById('session-player');
+ const chapters=Array.from(panel.querySelectorAll('button'));
+ panel.addEventListener('keydown',event=>event.stopPropagation());
+ for(const chapter of chapters){
+  chapter.onclick=()=>{
+   const rect=player.getBoundingClientRect();
+   if(rect.top<0||rect.bottom>innerHeight)player.scrollIntoView({block:'center'});
+   player.currentTime=Number(chapter.dataset.start);
+   player.play().catch(()=>player.focus());
+  };
+ }
+ player.addEventListener('timeupdate',()=>{
+  for(let i=0;i<chapters.length;i++){
+   const active=player.currentTime>=Number(chapters[i].dataset.start)
+    && (!chapters[i+1]||player.currentTime<Number(chapters[i+1].dataset.start));
+   if(active)chapters[i].setAttribute('aria-current','true');
+   else chapters[i].removeAttribute('aria-current');
+  }
+ });
+ document.addEventListener('play',event=>{
+  if(event.target===player)pause();
+  else if(event.target.matches('.frame video'))player.pause();
+ },true);
+}
+</script>
+</section>
 <section id="logSection" hidden><div class="row"><h3>Run logs</h3><span class="counter">Newest first · <span class="interval">Refresh every 30 Mins</span></span></div><div id="logs"></div></section>
 <section class="project">
 <div class="eyebrow">Project history</div>
