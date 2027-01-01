@@ -7,3 +7,5 @@ Use the side-by-side view or the slider to compare PSX and N64 PAL50 captures. T
 Auto-refresh checks for published updates every minute. You can switch it off in the header. Your browser remembers your preference.
 
 The PAL50 controller run finished the mission. Separate tests verified all three watchtower vests, ground armour and the ammunition box. Emulator tests do not measure physical console performance.
+
+[Compare the live equipment HUD](https://rain2591.github.io/?run=TND-L05-Outpost&scene=gear-expanded-image). Hold L to browse, use the C buttons to choose and release L to equip. B cancels. You can switch to D-Right in the PDA options.
