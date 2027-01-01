@@ -265,7 +265,7 @@ header .feed{margin-left:auto}
 <div class="tech">
 <article><h3>libdragon / RDK</h3><p>The Reality Development Kit provides the N64 build tools, controller input, display and audio mixer. We’re using 320 × 240 in 16-bit colour for initial game logic and build testing. Once those checks are complete, we’ll move to higher resolutions and test how each affects frame pacing on N64.</p></article>
 <article><h3>Tiny3D</h3><p>The converter packs PlayStation geometry into vertex buffers and indexed textures. Tiny3D uses the N64 signal processor to transform geometry. The display processor draws the textured triangles. The camera skips batches outside its view.</p></article>
-<article><h3>Engine64</h3><p>Eight layers of falling snow share a wind simulation adapted from Engine64. Each layer carries some of its previous motion into the next update. A small fixed pool stores player and guard footprints as they cross the snow.</p></article>
+<article><h3>Engine64</h3><p>Eight layers of drifting snow and sparks from explosions share a motion calculation adapted from Engine64. Sparks arc under gravity and slow as they travel. Tiny3D draws the flash, flames and smoke at the point of impact. A small fixed pool stores player and guard footprints as they cross the snow.</p></article>
 <article><h3>Positional audio</h3><p>The shared TWINE engine offers Vectra Space listening profiles for headphones and speakers. Military Outpost currently uses its own stereo mix. Turn away from a guard and the shot shifts between channels. Move farther away and it gets quieter.</p></article>
 </div>
 <h2 id="vectra">Vectra by Rain2591 Softworks</h2>
@@ -302,8 +302,11 @@ const current=()=>runs.find(r=>r.id===runId);
 const scenes=()=>current()?.scenes||[];
 const selected=()=>scenes().find(s=>s.id===sceneId);
 function posterFor(scene,key){
- const list=scenes(),i=list.indexOf(scene);
- for(let j=i+1;j<list.length&&list[j].kind!=='video';j++)if(list[j][key])return list[j][key];
+ const frames=scene.id==='airstrike-video'?['strike','flyover','fire']:['rifle-found','rifle-fire','roof'];
+ for(const name of frames){
+  const still=scenes().find(s=>s.id===name+'-image');
+  if(still?.[key])return still[key];
+ }
  return '';
 }
 const position=()=>scenes().findIndex(s=>s.id===sceneId);
