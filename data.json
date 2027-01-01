@@ -1,5 +1,5 @@
 {
-  "updated": "2027-01-01T22:31:53+00:00",
+  "updated": "2027-01-01T23:00:21+00:00",
   "runs": [
     {
       "id": "TND-L05-Outpost",
@@ -7,6 +7,56 @@
       "notes": "USA disc and PAL50 in Ares · 4:3 captures matched by action or location. Angles and timing vary.",
       "status": "Mission passed",
       "scenes": [
+        {
+          "id": "continues-2-image",
+          "title": "After the first death · ×2",
+          "note": "Compare the counter next to the health bars. The sentry encounters differ in timing and position.",
+          "kind": "image",
+          "updated": 1798844421439,
+          "psx": "comparisons/psx/continues-2.png?v=591a5c8205d9",
+          "pal50": "comparisons/pal50/continues-2.png?v=89d5f261b394",
+          "pal60": null
+        },
+        {
+          "id": "continues-3-image",
+          "title": "Starting continues · ×3",
+          "note": "Compare the counter next to the health bars. The sentry encounters differ in timing and position.",
+          "kind": "image",
+          "updated": 1798844421412,
+          "psx": "comparisons/psx/continues-3.png?v=0e20e786a150",
+          "pal50": "comparisons/pal50/continues-3.png?v=65c699a81703",
+          "pal60": null
+        },
+        {
+          "id": "cloud-130-image",
+          "title": "Idle sky · six seconds",
+          "note": "Camera stationary in Ares. Compare cloud position over time. The N64 uses an approximate six-second scroll.",
+          "kind": "image",
+          "updated": 1798844421386,
+          "psx": "comparisons/psx/cloud-130.png?v=53bb26ff4e4f",
+          "pal50": "comparisons/pal50/cloud-130.png?v=7a7e0abdbab3",
+          "pal60": null
+        },
+        {
+          "id": "cloud-70-image",
+          "title": "Idle sky · three seconds",
+          "note": "Camera stationary in Ares. Compare cloud position over time. The N64 uses an approximate six-second scroll.",
+          "kind": "image",
+          "updated": 1798844421360,
+          "psx": "comparisons/psx/cloud-70.png?v=71e395b06f46",
+          "pal50": "comparisons/pal50/cloud-70.png?v=5c6b68eec43e",
+          "pal60": null
+        },
+        {
+          "id": "cloud-10-image",
+          "title": "Idle sky · opening",
+          "note": "Camera stationary in Ares. Compare cloud position over time. The N64 uses an approximate six-second scroll.",
+          "kind": "image",
+          "updated": 1798844421333,
+          "psx": "comparisons/psx/cloud-10.png?v=0e20e786a150",
+          "pal50": "comparisons/pal50/cloud-10.png?v=422ac0a7815d",
+          "pal60": null
+        },
         {
           "id": "follow-reverse-image",
           "title": "Chase · backing up after turning",
@@ -742,16 +792,16 @@
   ],
   "board": {
     "done": [
+      "Outpost 4646074e · The PAL50 controller run passed from briefing through ski finish and restart in Ares. Across 233 windows it averaged 24.67 FPS, with a low of 12.13 FPS and peak memory of 7,130,208 bytes. Hardware timing remains untested.",
+      "Last life · Three recoveries keep the encounter playable at ×0. The next fatal hit triggers one red wipe and three views of the fall. Start returned to a fresh encounter.",
+      "Skiing · Both downhill lips launched with acceleration and steering alone. The finish jump also fired.",
+      "Radar · The dish breaks into six tumbling sections during the enlarged strike. The cloud layer scrolls above the static mountains.",
+      "Audio · Verified the three Space profiles in Ares and checked the Vox conversion against the existing audio output.",
       "Outpost 6b20b0c6 · Full controller replay from briefing to ski finish and restart in Ares. The average was 24.58 FPS and the slowest one-second window was 10.99 FPS. Peak memory was 7,110,832 bytes.",
-      "Ski preparation · The doors lead into a short letterboxed run, mountain sunrise and ski reveal. The race clock starts when control returns.",
-      "Combat · All 20 sentry posts registered alerts, five guards descended on ropes and three ski opponents attacked during the replay.",
-      "Camera · Five new PSX and PAL50 pairs follow the first steps, stop, turn and reverse. Full stick input still turns the camera farther than the PSX D-pad.",
-      "Camera build 6b20b0c6 · R moves into first person and the stick turns the view under a centred sight. In Ares a high shot missed and two aimed shots dropped the first guard. Release restored the chase view.",
-      "Equipment and movement candidate · Removed the double scale on both weapon meshes. Sidesteps cover 18 units per tick versus 27 forward. Guards now use the scenery fog range.",
-      "Ski pursuit · Three ski guards can pursue and swing their poles. C-Left and C-Right counter on the corresponding side. Both jumps, the finish and restart passed in Ares with controller input only."
+      "Ski preparation · The doors lead into a short letterboxed run, mountain sunrise and ski reveal. The race clock starts when control returns."
     ],
     "todo": [
-      "Compare turn speed, weapon alignment and guard poses with the disc at both towers. Check the radar explosion, continues and spatial mix in the next build.",
+      "Compare turn speed, weapon alignment and guard poses with the disc at both towers. Check the low replay angle near props, repeat the death test on skis and investigate the slowest rendering windows.",
       "Review the low panel on the near building, tank supports and distant gaps behind the truck against the original terrain.",
       "Check smoke banding over the helipad, the guard’s descent pose under the transport and the hard edge across the ski slope. Check how the rope meets the hand as the camera moves.",
       "Compare the helicopter path and blade speed with PSX footage. The flight follows a straight line between the two saved waypoints.",
@@ -779,6 +829,31 @@
       }
     ],
     "changes": [
+      {
+        "title": "Radar · blast radius",
+        "before": "comparisons/changes/radar-impact-before.png?v=89a96d9585b6",
+        "after": "comparisons/changes/radar-impact-after.png?v=e3e94ffa0b2d"
+      },
+      {
+        "title": "Radar · airborne fragments",
+        "before": "comparisons/changes/radar-pieces-before.png?v=281f27422d7f",
+        "after": "comparisons/changes/radar-pieces-after.png?v=e514bb46c23d"
+      },
+      {
+        "title": "Radar · aftermath",
+        "before": "comparisons/changes/radar-base-before.png?v=cc7b57eb8cef",
+        "after": "comparisons/changes/radar-base-after.png?v=6454c982c3cb"
+      },
+      {
+        "title": "Ski escape · preparing to leave",
+        "before": "comparisons/changes/ski-handoff-before.png?v=b16cdd0126c7",
+        "after": "comparisons/changes/ski-handoff-after.png?v=2f18e3f9133d"
+      },
+      {
+        "title": "Final defeat · new camera replay",
+        "before": "comparisons/changes/last-life-before.png?v=0c238924bd8f",
+        "after": "comparisons/changes/last-life-after.png?v=a15ef9362cbf"
+      },
       {
         "title": "Transport · first guard descending",
         "before": "comparisons/changes/rope-32-before.png?v=a6c38e57abf9",
