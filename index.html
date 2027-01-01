@@ -125,11 +125,11 @@ header{gap:12px}.feed{font-size:10px;gap:2px 10px}#updated{display:none}
 #board{margin:16px 0 22px}
 #board .row{flex-wrap:wrap;gap:6px}
 #board h3{margin:0}
-#boardGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}
+#boardGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:10px}
 #board summary{justify-content:flex-start}
 #board summary b{margin-left:auto;color:var(--muted)}
-#board details:first-child summary{color:var(--mint)}
-#board details:nth-child(2) summary{color:var(--gold)}
+#board details:nth-child(2) summary{color:var(--mint)}
+#board details:nth-child(3) summary{color:var(--gold)}
 #board ul{margin:0;padding:0 14px 10px 30px}
 #board li{font-size:14px;margin:0 0 7px}
 #board small{display:block;color:var(--muted);font:12px/1.5 var(--mono)}
@@ -149,6 +149,12 @@ header{gap:12px}.feed{font-size:10px;gap:2px 10px}#updated{display:none}
 <div class="row"><h3>Live project updates</h3><span class="counter">Military Outpost · <span class="interval">Refresh every 60 s</span></span></div>
 <div id="news" role="status"></div>
 <div id="boardGrid">
+<details id="milestoneStatus"><summary>Milestones <b>A · B · C</b></summary>
+<ul>
+<li><strong>A · Models and animation</strong><br>A1 passed the geometry audit. A2 has 21 guard poses checked offline. In-game animation matching remains open.</li>
+<li><strong>B · Access and camera</strong><br>B1 passed all four armour pickups. B2 kept the player visible on the stairs. The PSX camera angle and drum damage still need matching.</li>
+<li><strong>C · Timing and interaction</strong><br>C1 measured 7.00 s to the gate on PAL50 versus 8.27–8.52 s on PSX. C2 still needs the reach and gate timing checked.</li>
+</ul></details>
 <details><summary>Completed <b id="doneCount"></b></summary><ul id="doneList"></ul></details>
 <details><summary>Still to do <b id="todoCount"></b></summary><ul id="todoList"></ul></details>
 </div></section>
@@ -445,7 +451,7 @@ function projectBoard(data){
  if(key===boardKey)return;
  if(!boardKey){
   for(const panel of document.querySelectorAll('#board details'))
-   panel.open=window.innerWidth>850;
+   panel.open=panel.id==='milestoneStatus'||window.innerWidth>850;
  }
  boardKey=key;$('board').hidden=false;
  const date=ms=>new Date(ms).toLocaleString('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
