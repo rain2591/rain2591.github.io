@@ -137,11 +137,62 @@ header{gap:12px}.feed{font-size:10px;gap:2px 10px}#updated{display:none}
 #news strong{color:var(--mint)}
 #board .counter{letter-spacing:.03em}
 @media(max-width:850px){#boardGrid{grid-template-columns:1fr}#news{gap:4px 10px}}
+header{gap:10px;flex-wrap:wrap;padding:9px 0}
+header .identity{flex:1 1 490px;max-width:815px;min-width:0}
+.identity svg{display:block;width:100%;height:auto;overflow:visible}
+header .feed{margin-left:auto}
+.project{margin:36px auto;line-height:1.65}
+.project h2{margin-bottom:12px}.project h3,.project strong{color:var(--ink)}
+.project p{max-width:90ch;color:#bbc7d4;margin:8px 0 16px}
+.project a{color:var(--mint)}.project .eyebrow{margin-top:26px}
+.tech{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:16px 0 24px}
+.tech article{padding:16px;background:var(--panel);border:1px solid var(--edge);border-radius:10px}
+.tech p{margin-bottom:0}
+.credits{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:center;justify-items:center;gap:clamp(7px,3vw,52px);padding:clamp(16px,3vw,38px) 4%;background:#000}
+.credits div{width:100%;max-width:185px}
+.credits svg,.credits img{display:block;width:100%;height:auto;font-family:Arial,sans-serif}
+.credits img{max-width:72%;margin:auto;filter:contrast(1.35)}
+@media(max-width:760px){.tech{grid-template-columns:1fr}header .identity{flex-basis:100%}header .feed{width:100%;justify-content:space-between}}
 </style>
 </head>
 <body>
 <header>
-<div class="brand"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>Tomorrow Never Dies 64</div>
+<div class="identity"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 172" role="img" aria-labelledby="title">
+<title id="title">Tomorrow Never Dies 64</title>
+<defs>
+ <linearGradient id="chrome" x2="0" y2="1">
+  <stop stop-color="#fdfefe"/><stop offset=".18" stop-color="#e1f4ff"/><stop offset=".44" stop-color="#8ca2be"/><stop offset=".49" stop-color="#56738e"/><stop offset=".51" stop-color="#f1fcff"/><stop offset=".68" stop-color="#a4bdcf"/><stop offset=".96" stop-color="#fff"/><stop offset="1" stop-color="#6c8daa"/>
+ </linearGradient>
+ <linearGradient id="red" x2="0" y2="1"><stop stop-color="#ffaf88"/><stop offset=".4" stop-color="#fd3e42"/><stop offset=".55" stop-color="#b3132c"/><stop offset="1" stop-color="#ff5547"/></linearGradient>
+ <linearGradient id="laser"><stop stop-color="#eb163c" stop-opacity="0"/><stop offset=".3" stop-color="#ff214c"/><stop offset=".85" stop-color="#ff4040"/><stop offset="1" stop-color="#ff3b44" stop-opacity="0"/></linearGradient>
+ <filter id="glow" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="3"/></filter>
+ <pattern id="grid" width="23" height="23" patternUnits="userSpaceOnUse"><path d="M23 0H0V23" fill="none" stroke="#5484c4" opacity=".25"/></pattern>
+ <g id="words" font-family="Arial Black,Helvetica Neue,Arial,sans-serif" font-weight="1000" font-size="87" letter-spacing="-4"><text x="23" y="111" textLength="746" lengthAdjust="spacingAndGlyphs">TOMORROW NEVER DIES</text></g>
+</defs>
+<g fill="none" stroke="#82aeda" stroke-width="1.4">
+ <circle cx="957" cy="84" r="80" fill="url(#grid)" stroke-opacity=".42"/>
+ <circle cx="957" cy="84" r="58" stroke-dasharray="2 6"/>
+ <path opacity=".45" d="M852 84H1061M957 2V167M805 139l63-39 26 13 27-23 47 39 51-47 34 19 12-5 34 28M866 102l-15 23 16-11 8 7 18-8M1019 82l-9 24 15-10 26 11"/>
+ <g transform="translate(967 80) rotate(-32)">
+  <path d="M-56-12Q0 68 56-12" stroke-width="3" fill="#16293f"/>
+  <ellipse cy="-12" rx="56" ry="14" fill="#192e48" stroke-width="2"/>
+  <path d="M-52-12L0-51 52-12M0-51V1M-55-12H55M-31 0Q0-44 31 0M-34 0Q0 53 34 0M-16 1Q0 54 16 1M-38 8Q0 21 38 8"/>
+  <circle cy="-51" r="4" fill="#ff3541" stroke="#ffcccc"/>
+ </g>
+ <path d="M966 104L945 148H1002L981 99M959 124L996 143M987 121L950 145M937 150H1010" stroke-width="3"/>
+</g>
+<path d="M588 33 Q783 -21 940 37" stroke="url(#laser)" fill="none" stroke-width="2"/>
+<g transform="translate(25 0) skewX(-13)">
+ <use href="#words" y="5" fill="#18273d" stroke="#040913" stroke-width="4"/>
+ <use href="#words" fill="url(#chrome)" stroke="#f0f8ff" stroke-width=".8"/>
+ <text x="779" y="111" fill="url(#red)" stroke="#ffae9c" stroke-width=".8" font-family="Arial Black,Arial,sans-serif" font-size="91" font-weight="1000" letter-spacing="-6">64</text>
+</g>
+<path d="M0 128H937" stroke="url(#laser)" stroke-width="7" filter="url(#glow)"/>
+<path d="M0 128H937" stroke="url(#laser)" stroke-width="2"/>
+<path d="M60 128H721" stroke="#ffd0ca"/>
+<circle cx="719" cy="128" r="7" fill="#ff243c" filter="url(#glow)"/><circle cx="719" cy="128" r="3" fill="white"/>
+</svg>
+</div>
 <div class="feed"><span id="connection" role="status">Connecting</span><time id="updated"></time><button id="autoRefresh" type="button" aria-label="Auto-refresh" aria-pressed="true">Auto-refresh On</button></div>
 </header>
 <main>
@@ -199,6 +250,30 @@ header{gap:12px}.feed{font-size:10px;gap:2px 10px}#updated{display:none}
 </div>
 <section><div class="row"><h3>Scenes</h3><span class="counter" id="total"></span></div><div id="gallery" aria-label="Scene gallery"></div></section>
 <section id="logSection" hidden><div class="row"><h3>Run logs</h3><span class="counter">Newest first · <span class="interval">Refresh every 60 s</span></span></div><div id="logs"></div></section>
+<section class="project">
+<div class="eyebrow">Project history</div>
+<h2>From TWINE to Tomorrow Never Dies</h2>
+<p>Our starting point was <a href="https://github.com/CipherNovaa/twine-pc">CipherNovaa’s native PC port of The World Is Not Enough</a>. That project decompiled the PlayStation game and rebuilt it in C for PC. Our TWINE N64 project then adapted the renderer, asset conversion tools and playback systems for Nintendo 64.</p>
+<p>Tomorrow Never Dies 64 reuses that work for a third-person game. Military Outpost is our first end-to-end test. It takes the player from the mission briefing through the security gate and radar strike to a downhill ski escape.</p>
+<div class="eyebrow">Inside the port</div>
+<h2>How Military Outpost runs</h2>
+<div class="tech">
+<article><h3>libdragon / RDK</h3><p>The Reality Development Kit provides the N64 build tools, controller input, display and audio mixer. The PAL50 build draws at 320 × 240 in 16-bit colour. A separate 20 Hz clock controls movement.</p></article>
+<article><h3>Tiny3D</h3><p>The converter packs PlayStation geometry into vertex buffers and indexed textures. Tiny3D uses the N64 signal processor to transform geometry. The display processor draws the textured triangles. The camera skips batches outside its view.</p></article>
+<article><h3>Engine64</h3><p>Eight layers of falling snow share a wind simulation adapted from Engine64. Each layer carries some of its previous motion into the next update. A small fixed pool stores player and guard footprints as they cross the snow.</p></article>
+<article><h3>Vectra Space</h3><p>The shared TWINE engine has stereo profiles for headphones and speakers. Military Outpost currently uses its own stereo mix. Guard shots shift between left and right and fade with distance. The Vectra profile selector remains outside this build.</p></article>
+</div>
+<h2>What has changed</h2>
+<p><strong>Controls and camera.</strong> Analogue movement, strafing and manual aim work alongside a chase camera that lifts when fences or watchtower walls get in the way. The weapon arm moves independently of the running stride.</p>
+<p><strong>Scenery and animation.</strong> The importer preserves thin geometry and restores texture coordinates across page boundaries. Snow retains detail under the pink pools of light, fires cast a warm glow, and ski poses blend as the player turns and jumps.</p>
+<p><strong>Sound and video.</strong> The briefing uses TWINE’s MPEG-1 playback with WAV64 sound. Audio timing drives the picture. Replays in Ares check the briefing, pickups, radar strike and escape using normal controller inputs.</p>
+</section>
+<div class="credits" aria-label="Development technology">
+<div aria-label="libdragon / RDK"><svg viewBox="0 0 200 56" role="img"><title>libdragon / RDK</title><path fill="#ff704b" d="M5 42L13 16 33 4 26 17 50 12 39 24 47 35 30 30 20 44 26 32 14 37 8 50Z"/><path fill="#fff" d="M24 21l11-2-6 5Z"/><text x="57" y="26" fill="#fff" font-size="26" font-weight="700">libdragon</text><text x="58" y="47" fill="#ff9568" font-size="17" letter-spacing="6" font-weight="800">RDK</text></svg></div>
+<div><svg viewBox="0 0 190 56" role="img"><title>Vectra</title><path fill="#70ead4" d="M0 9H12L28 38 43 9H54L29 53Z"/><path fill="#2c98bc" d="M17 9H38L28 29Z"/><text x="61" y="38" font-size="28" font-weight="800" font-style="italic" fill="white" letter-spacing="1">VECTRA</text></svg></div>
+<div><img src="tiny3d.png" alt="Tiny3D"></div>
+<div><svg viewBox="0 0 200 56" role="img"><title>Engine64</title><g transform="skewX(-13)" fill="#ffaa3b"><path d="M13 8H53V18H13ZM13 23H44V33H13ZM13 38H53V48H13Z"/><text x="59" y="38" font-size="30" font-weight="900" fill="#fff">Engine<tspan fill="#ffaa3b">64</tspan></text></g></svg></div>
+</div>
 </main>
 <footer><span>Ares · 4:3 presentation</span><span>← → Change scene &nbsp; / &nbsp; Space Play or pause</span></footer>
 <script>
