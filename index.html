@@ -201,7 +201,7 @@ header .feed{margin-left:auto}
 </header>
 <main>
 <section id="board" hidden>
-<div class="row"><h3>Live project updates</h3><span class="counter">Military Outpost · <span class="interval">Refresh every 60 s</span></span></div>
+<div class="row"><h3>Live project updates</h3><span class="counter">Military Outpost · <span class="interval">Refresh every 30 Mins</span></span></div>
 <div id="news" role="status"></div>
 <div id="boardGrid">
 <details id="milestoneStatus"><summary>Milestones <b>A · B · C</b></summary>
@@ -253,7 +253,7 @@ header .feed{margin-left:auto}
 <div class="caption"><p id="sceneNote"></p><div class="nav"><button id="prev" title="Previous scene (left arrow)" aria-label="Previous scene" disabled>←</button><button id="next" title="Next scene (right arrow)" aria-label="Next scene" disabled>→</button></div></div>
 </div>
 <section><div class="row"><h3>Scenes · Newest first</h3><span class="counter" id="total"></span></div><div id="gallery" aria-label="Scene gallery"></div></section>
-<section id="logSection" hidden><div class="row"><h3>Run logs</h3><span class="counter">Newest first · <span class="interval">Refresh every 60 s</span></span></div><div id="logs"></div></section>
+<section id="logSection" hidden><div class="row"><h3>Run logs</h3><span class="counter">Newest first · <span class="interval">Refresh every 30 Mins</span></span></div><div id="logs"></div></section>
 <section class="project">
 <div class="eyebrow">Project history</div>
 <h2>From TWINE to Tomorrow Never Dies</h2>
@@ -606,7 +606,7 @@ document.addEventListener('keydown',e=>{
  if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();move(e.key==='ArrowLeft'?-1:1)}
  if(e.code==='Space'&&!e.target.matches('button')&&!$('transport').hidden){e.preventDefault();toggle()}
 });
-const refreshSeconds=60;
+const refreshSeconds=1800;
 let automatic=true,refreshTimer;
 try{automatic=localStorage.getItem('outpost.autoRefresh')!=='off'}catch{}
 function configureRefresh(){
@@ -614,7 +614,7 @@ function configureRefresh(){
  $('autoRefresh').setAttribute('aria-pressed',String(automatic));
  set('autoRefresh','Auto-refresh '+(automatic?'On':'Off'));
  for(const label of document.querySelectorAll('.interval'))
-  label.textContent=automatic?'Refresh every '+refreshSeconds+' s':'Refresh paused';
+  label.textContent=automatic?'Refresh every 30 Mins':'Refresh paused';
  if(automatic){
   refreshTimer=setInterval(refresh,refreshSeconds*1000);
   refresh();
