@@ -8,37 +8,11 @@
       "status": "Mission passed",
       "scenes": [
         {
-          "id": "roof-image",
-          "title": "Snowfield entry",
-          "note": "Compare the broken trunk on the right and the snow in the foreground. PAL50 uses the original snow textures and terrain shading without circular tree shadows.",
-          "kind": "image",
-          "psx": "comparisons/psx/roof.png?v=42563e9492a1",
-          "pal50": "comparisons/pal50/roof.png?v=49e6e179740f",
-          "pal60": null
-        },
-        {
-          "id": "gear-expanded-image",
-          "title": "Equipment · live selector",
-          "note": "By the first fire, PSX shows its assault rifle panel. On N64, hold L and use the C buttons to browse both weapons and gadgets while moving.",
-          "kind": "image",
-          "psx": "comparisons/psx/gear-expanded.png?v=7c0dadc49042",
-          "pal50": "comparisons/pal50/gear-expanded.png?v=c53f872b8861",
-          "pal60": null
-        },
-        {
-          "id": "gear-rifle-image",
-          "title": "Equipment · rifle selected",
-          "note": "The rifle is equipped in both shots. PAL50 shows 15 rounds loaded and none in reserve. The selected gadget appears at lower left.",
-          "kind": "image",
-          "psx": "comparisons/psx/gear-rifle.png?v=e4f19b0bca9b",
-          "pal50": "comparisons/pal50/gear-rifle.png?v=9cab9464ceca",
-          "pal60": null
-        },
-        {
           "id": "gear-options-image",
           "title": "PDA · equipment controls",
           "note": "Both options screens are open. The N64 version adds Gear and Radar. This test switches Gear to D-Right and turns the radar off.",
           "kind": "image",
+          "updated": 1798830393951,
           "psx": "comparisons/psx/gear-options.png?v=ffa1c2c29c4f",
           "pal50": "comparisons/pal50/gear-options.png?v=3e01eac529fa",
           "pal60": null
@@ -48,53 +22,29 @@
           "title": "Equipment · D-Right mode",
           "note": "The same opening snowfield with the normal PSX display and the N64 selector open. Press D-Right again to confirm or B to cancel. Radar is off for this test.",
           "kind": "image",
+          "updated": 1798830393944,
           "psx": "comparisons/psx/gear-toggle.png?v=42563e9492a1",
           "pal50": "comparisons/pal50/gear-toggle.png?v=cb2a1bbdc788",
           "pal60": null
         },
         {
-          "id": "rifle-video",
-          "title": "Rifle sequence",
-          "note": "Silent 4:3 captures, synchronized by elapsed time. Guard and pickup timings differ.",
-          "kind": "video",
-          "psx": "comparisons/psx/rifle.mp4?v=1687f0aa5175",
-          "pal50": "comparisons/pal50/rifle.mp4?v=979c2b16fdbf",
+          "id": "gear-rifle-image",
+          "title": "Equipment · rifle selected",
+          "note": "The rifle is equipped in both shots. PAL50 shows 15 rounds loaded and none in reserve. The selected gadget appears at lower left.",
+          "kind": "image",
+          "updated": 1798830393936,
+          "psx": "comparisons/psx/gear-rifle.png?v=e4f19b0bca9b",
+          "pal50": "comparisons/pal50/gear-rifle.png?v=9cab9464ceca",
           "pal60": null
         },
         {
-          "id": "pace-prompt-image",
-          "title": "Gate · prompt distance",
-          "note": "Straight approach to the fence. The N64 prompt activates at 8.35 s. The PSX panel is visible at 8.26 s and legible at 8.51 s.",
+          "id": "gear-expanded-image",
+          "title": "Equipment · live selector",
+          "note": "By the first fire, PSX shows its assault rifle panel. On N64, hold L and use the C buttons to browse both weapons and gadgets while moving.",
           "kind": "image",
-          "psx": "comparisons/psx/pace-prompt.png?v=8b2db9a1f278",
-          "pal50": "comparisons/pal50/pace-prompt.png?v=20b0838f8109",
-          "pal60": null
-        },
-        {
-          "id": "reach-return-image",
-          "title": "Gate · hand recovery",
-          "note": "The hand follows the sliding gate. Both shots are about 1.4 seconds after pressing the action button.",
-          "kind": "image",
-          "psx": "comparisons/psx/reach-return.png?v=0c654a5a3e99",
-          "pal50": "comparisons/pal50/reach-return.png?v=ca43f87e407e",
-          "pal60": null
-        },
-        {
-          "id": "drum-before-image",
-          "title": "Fuel drum · intact",
-          "note": "Separate Ares replays of the drum beside the first fire. PSX uses manual aim and PAL50 fires from the hip. Matched by event, with different viewpoints.",
-          "kind": "image",
-          "psx": "comparisons/psx/drum-before.png?v=93599f361230",
-          "pal50": "comparisons/pal50/drum-before.png?v=a0459b8d7eaf",
-          "pal60": null
-        },
-        {
-          "id": "drum-intact-image",
-          "title": "Fuel drum · two hits",
-          "note": "Separate Ares replays of the drum beside the first fire. PSX uses manual aim and PAL50 fires from the hip. Matched by event, with different viewpoints.",
-          "kind": "image",
-          "psx": "comparisons/psx/drum-intact.png?v=b1fbb6af1d7e",
-          "pal50": "comparisons/pal50/drum-intact.png?v=7d8b53af6bcd",
+          "updated": 1798830393927,
+          "psx": "comparisons/psx/gear-expanded.png?v=7c0dadc49042",
+          "pal50": "comparisons/pal50/gear-expanded.png?v=c53f872b8861",
           "pal60": null
         },
         {
@@ -102,26 +52,9 @@
           "title": "Fuel drum · pickup",
           "note": "Separate Ares replays of the drum beside the first fire. PSX uses manual aim and PAL50 fires from the hip. Matched by event, with different viewpoints.",
           "kind": "image",
+          "updated": 1798830393919,
           "psx": "comparisons/psx/drum-pickup.png?v=aa02cf24ce54",
           "pal50": "comparisons/pal50/drum-pickup.png?v=39a58d5706f3",
-          "pal60": null
-        },
-        {
-          "id": "drum-flash-image",
-          "title": "Fuel drum · explosion",
-          "note": "Separate Ares replays of the drum beside the first fire. PSX uses manual aim and PAL50 fires from the hip. Matched by event, with different viewpoints.",
-          "kind": "image",
-          "psx": "comparisons/psx/drum-flash.png?v=bce2472f08bd",
-          "pal50": "comparisons/pal50/drum-flash.png?v=9b9506b2a694",
-          "pal60": null
-        },
-        {
-          "id": "drum-smoke-image",
-          "title": "Fuel drum · smoke",
-          "note": "Separate Ares replays of the drum beside the first fire. PSX uses manual aim and PAL50 fires from the hip. Matched by event, with different viewpoints.",
-          "kind": "image",
-          "psx": "comparisons/psx/drum-smoke.png?v=2e843f423e14",
-          "pal50": "comparisons/pal50/drum-smoke.png?v=9878b500838d",
           "pal60": null
         },
         {
@@ -129,89 +62,59 @@
           "title": "Fuel drum · medkit",
           "note": "Separate Ares replays of the drum beside the first fire. PSX uses manual aim and PAL50 fires from the hip. Matched by event, with different viewpoints.",
           "kind": "image",
+          "updated": 1798830393902,
           "psx": "comparisons/psx/drum-medkit.png?v=0c328540fd55",
           "pal50": "comparisons/pal50/drum-medkit.png?v=2b12ec81fd52",
           "pal60": null
         },
         {
-          "id": "gate-replay-image",
-          "title": "Gate · camera after opening",
-          "note": "Forward motion and fire past the gate. Controller runs aligned by action, with different distances to the gate.",
+          "id": "drum-smoke-image",
+          "title": "Fuel drum · smoke",
+          "note": "Separate Ares replays of the drum beside the first fire. PSX uses manual aim and PAL50 fires from the hip. Matched by event, with different viewpoints.",
           "kind": "image",
-          "psx": "comparisons/psx/gate-replay.png?v=86f61b2f599d",
-          "pal50": "comparisons/pal50/gate-replay.png?v=7849d5e08ebe",
+          "updated": 1798830393887,
+          "psx": "comparisons/psx/drum-smoke.png?v=2e843f423e14",
+          "pal50": "comparisons/pal50/drum-smoke.png?v=9878b500838d",
           "pal60": null
         },
         {
-          "id": "tower-stairs-image",
-          "title": "First tower · switchback",
-          "note": "First watchtower from different angles. The N64 camera rises above the landing. The textured treads are visible with the collision mesh hidden.",
+          "id": "drum-flash-image",
+          "title": "Fuel drum · explosion",
+          "note": "Separate Ares replays of the drum beside the first fire. PSX uses manual aim and PAL50 fires from the hip. Matched by event, with different viewpoints.",
           "kind": "image",
-          "psx": "comparisons/psx/tower-stairs.png?v=848efbae3300",
-          "pal50": "comparisons/pal50/tower-stairs.png?v=7130440d1690",
+          "updated": 1798830393871,
+          "psx": "comparisons/psx/drum-flash.png?v=bce2472f08bd",
+          "pal50": "comparisons/pal50/drum-flash.png?v=9b9506b2a694",
           "pal60": null
         },
         {
-          "id": "tower-view-image",
-          "title": "First tower · deck",
-          "note": "First watchtower from different angles. The N64 camera rises above the landing. The textured treads are visible with the collision mesh hidden.",
+          "id": "drum-intact-image",
+          "title": "Fuel drum · two hits",
+          "note": "Separate Ares replays of the drum beside the first fire. PSX uses manual aim and PAL50 fires from the hip. Matched by event, with different viewpoints.",
           "kind": "image",
-          "psx": "comparisons/psx/tower-view.png?v=3dd798f21ce6",
-          "pal50": "comparisons/pal50/tower-view.png?v=827214bef7ca",
+          "updated": 1798830393855,
+          "psx": "comparisons/psx/drum-intact.png?v=b1fbb6af1d7e",
+          "pal50": "comparisons/pal50/drum-intact.png?v=7d8b53af6bcd",
           "pal60": null
         },
         {
-          "id": "tower-drum-image",
-          "title": "Second tower · blocked passage",
-          "note": "Compare the fence, drum and tower. The camera angles differ. PSX damage behaviour is unconfirmed.",
+          "id": "drum-before-image",
+          "title": "Fuel drum · intact",
+          "note": "Separate Ares replays of the drum beside the first fire. PSX uses manual aim and PAL50 fires from the hip. Matched by event, with different viewpoints.",
           "kind": "image",
-          "psx": "comparisons/psx/tower-drum.png?v=4bc7749883d2",
-          "pal50": "comparisons/pal50/tower-drum.png?v=49f819f74f17",
+          "updated": 1798830393838,
+          "psx": "comparisons/psx/drum-before.png?v=93599f361230",
+          "pal50": "comparisons/pal50/drum-before.png?v=a0459b8d7eaf",
           "pal60": null
         },
         {
-          "id": "draw-rifle-image",
-          "title": "Weapon switch · rifle",
-          "note": "First rifle switch. The PAL50 draw uses the arm rig while the player retains control.",
+          "id": "pace-prompt-image",
+          "title": "Gate · prompt distance",
+          "note": "Straight approach to the fence. The N64 prompt activates at 8.35 s. The PSX panel is visible at 8.26 s and legible at 8.51 s.",
           "kind": "image",
-          "psx": "comparisons/psx/draw-rifle.png?v=7c0dadc49042",
-          "pal50": "comparisons/pal50/draw-rifle.png?v=5ba04bddf720",
-          "pal60": null
-        },
-        {
-          "id": "outpost-truck-image",
-          "title": "Transport truck · texture mapping",
-          "note": "Truck and adjacent structures. Compare texture placement from different approach angles.",
-          "kind": "image",
-          "psx": "comparisons/psx/outpost-truck.png?v=4c4924b49cda",
-          "pal50": "comparisons/pal50/outpost-truck.png?v=dd92a1e5558d",
-          "pal60": null
-        },
-        {
-          "id": "pad-approach-image",
-          "title": "Landing pad · burning drum",
-          "note": "Follow the cliff toward the burning drum and fenced landing pad. Guard positions differ.",
-          "kind": "image",
-          "psx": "comparisons/psx/pad-approach.png?v=c2bd70a05842",
-          "pal50": "comparisons/pal50/pad-approach.png?v=d622c44ec4ae",
-          "pal60": null
-        },
-        {
-          "id": "reach-image",
-          "title": "Gate · hand interaction",
-          "note": "PSX Circle +1.0 s and PAL50 A +1.05 s. The candidate uses a reach selected by wrist motion.",
-          "kind": "image",
-          "psx": "comparisons/psx/reach.png?v=0eded87c0ce2",
-          "pal50": "comparisons/pal50/reach.png?v=05abea7b908c",
-          "pal60": null
-        },
-        {
-          "id": "moving-fire-image",
-          "title": "Firing while advancing",
-          "note": "Forward and fire held together. The PAL50 camera rises and swings to the side near the fence. The PSX camera is already past the gate.",
-          "kind": "image",
-          "psx": "comparisons/psx/moving-fire.png?v=86f61b2f599d",
-          "pal50": "comparisons/pal50/moving-fire.png?v=c27200419f13",
+          "updated": 1798830393820,
+          "psx": "comparisons/psx/pace-prompt.png?v=8b2db9a1f278",
+          "pal50": "comparisons/pal50/pace-prompt.png?v=20b0838f8109",
           "pal60": null
         },
         {
@@ -219,206 +122,79 @@
           "title": "Firelight and drifting snow",
           "note": "Opening view. PAL50 uses two feathered light layers per fire and shared wind across the snow particles.",
           "kind": "image",
+          "updated": 1798830393740,
           "psx": "comparisons/psx/warm-snow.png?v=02edcb84baa3",
           "pal50": "comparisons/pal50/warm-snow.png?v=b2ea5e485362",
           "pal60": null
         },
         {
-          "id": "roof-previous-image",
-          "title": "Snowfield · previous tree shadows",
-          "note": "Earlier PAL50 build with extra circular shadows and smooth snow. The PSX reference is the same frame as Snowfield entry.",
+          "id": "draw-rifle-image",
+          "title": "Weapon switch · rifle",
+          "note": "First rifle switch. The PAL50 draw uses the arm rig while the player retains control.",
           "kind": "image",
-          "psx": "comparisons/psx/roof-previous.png?v=42563e9492a1",
-          "pal50": "comparisons/pal50/roof-previous.png?v=b2c889260161",
+          "updated": 1798830393614,
+          "psx": "comparisons/psx/draw-rifle.png?v=7c0dadc49042",
+          "pal50": "comparisons/pal50/draw-rifle.png?v=5ba04bddf720",
           "pal60": null
         },
         {
-          "id": "light-rest-image",
-          "title": "Snowfield · firelight",
-          "note": "",
+          "id": "tower-drum-image",
+          "title": "Second tower · blocked passage",
+          "note": "Compare the fence, drum and tower. The camera angles differ. PSX damage behaviour is unconfirmed.",
           "kind": "image",
-          "psx": "comparisons/psx/light-rest.png?v=119da5bc0969",
-          "pal50": "comparisons/pal50/light-rest.png?v=b2ea5e485362",
+          "updated": 1798830393565,
+          "psx": "comparisons/psx/tower-drum.png?v=4bc7749883d2",
+          "pal50": "comparisons/pal50/tower-drum.png?v=49f819f74f17",
           "pal60": null
         },
         {
-          "id": "snow-drift-image",
-          "title": "Snowfield · light snowfall",
-          "note": "Stationary opening views. Compare flake size and density against the trees. Weather timing differs.",
+          "id": "tower-view-image",
+          "title": "First tower · deck",
+          "note": "First watchtower from different angles. The N64 camera rises above the landing. The textured treads are visible with the collision mesh hidden.",
           "kind": "image",
-          "psx": "comparisons/psx/snow-drift.png?v=f23b46db0fbe",
-          "pal50": "comparisons/pal50/snow-drift.png?v=5a141a478c15",
+          "updated": 1798830393549,
+          "psx": "comparisons/psx/tower-view.png?v=3dd798f21ce6",
+          "pal50": "comparisons/pal50/tower-view.png?v=827214bef7ca",
           "pal60": null
         },
         {
-          "id": "pan-2-image",
-          "title": "Snowfield · first turn",
-          "note": "Left turn at the opening. The paired views use the nearest available camera headings.",
+          "id": "tower-stairs-image",
+          "title": "First tower · switchback",
+          "note": "First watchtower from different angles. The N64 camera rises above the landing. The textured treads are visible with the collision mesh hidden.",
           "kind": "image",
-          "psx": "comparisons/psx/pan-2.png?v=663fd851105c",
-          "pal50": "comparisons/pal50/pan-2.png?v=501aa2caae1e",
+          "updated": 1798830393533,
+          "psx": "comparisons/psx/tower-stairs.png?v=848efbae3300",
+          "pal50": "comparisons/pal50/tower-stairs.png?v=7130440d1690",
           "pal60": null
         },
         {
-          "id": "pan-3-image",
-          "title": "Snowfield · distant haze",
-          "note": "Left turn at the opening. The paired views use the nearest available camera headings.",
+          "id": "pad-approach-image",
+          "title": "Landing pad · burning drum",
+          "note": "Follow the cliff toward the burning drum and fenced landing pad. Guard positions differ.",
           "kind": "image",
-          "psx": "comparisons/psx/pan-3.png?v=a162a86e6318",
-          "pal50": "comparisons/pal50/pan-3.png?v=387873e457b4",
+          "updated": 1798830393518,
+          "psx": "comparisons/psx/pad-approach.png?v=c2bd70a05842",
+          "pal50": "comparisons/pal50/pad-approach.png?v=d622c44ec4ae",
           "pal60": null
         },
         {
-          "id": "pan-4-image",
-          "title": "Snowfield · light pool",
-          "note": "Left turn at the opening. The paired views use the nearest available camera headings.",
+          "id": "outpost-truck-image",
+          "title": "Transport truck · texture mapping",
+          "note": "Truck and adjacent structures. Compare texture placement from different approach angles.",
           "kind": "image",
-          "psx": "comparisons/psx/pan-4.png?v=16b5597e504b",
-          "pal50": "comparisons/pal50/pan-4.png?v=0b2829fb3f3f",
+          "updated": 1798830393503,
+          "psx": "comparisons/psx/outpost-truck.png?v=4c4924b49cda",
+          "pal50": "comparisons/pal50/outpost-truck.png?v=dd92a1e5558d",
           "pal60": null
         },
         {
-          "id": "pan-5-image",
-          "title": "Snowfield · tree shadow",
-          "note": "Tree bases during a controller turn. Compare snow grain and ground shading. Camera headings differ slightly.",
+          "id": "gate-replay-image",
+          "title": "Gate · camera after opening",
+          "note": "Forward motion and fire past the gate. Controller runs aligned by action, with different distances to the gate.",
           "kind": "image",
-          "psx": "comparisons/psx/pan-5.png?v=4f456bdb044b",
-          "pal50": "comparisons/pal50/pan-5.png?v=5ea8239a84ce",
-          "pal60": null
-        },
-        {
-          "id": "pan-6-image",
-          "title": "Snowfield · ridge lighting",
-          "note": "Left turn at the opening. The paired views use the nearest available camera headings.",
-          "kind": "image",
-          "psx": "comparisons/psx/pan-6.png?v=c8c4d314edc2",
-          "pal50": "comparisons/pal50/pan-6.png?v=9ff6af79f7d4",
-          "pal60": null
-        },
-        {
-          "id": "pan-7-image",
-          "title": "Snowfield · foreground trunk",
-          "note": "Tree bases during a controller turn. Compare snow grain and ground shading. Camera headings differ slightly.",
-          "kind": "image",
-          "psx": "comparisons/psx/pan-7.png?v=1b2a74cb79f1",
-          "pal50": "comparisons/pal50/pan-7.png?v=1f695b308a80",
-          "pal60": null
-        },
-        {
-          "id": "pan-9-image",
-          "title": "Snowfield · pink highlights",
-          "note": "Left turn at the opening. The paired views use the nearest available camera headings.",
-          "kind": "image",
-          "psx": "comparisons/psx/pan-9.png?v=874cbaf2c63b",
-          "pal50": "comparisons/pal50/pan-9.png?v=11efb959d6dd",
-          "pal60": null
-        },
-        {
-          "id": "pan-10-image",
-          "title": "Snowfield · shaded slope",
-          "note": "Left turn at the opening. The paired views use the nearest available camera headings.",
-          "kind": "image",
-          "psx": "comparisons/psx/pan-10.png?v=918002e81a37",
-          "pal50": "comparisons/pal50/pan-10.png?v=827e5f8077e4",
-          "pal60": null
-        },
-        {
-          "id": "pan-11-image",
-          "title": "Snowfield · far trees",
-          "note": "Left turn at the opening. The paired views use the nearest available camera headings.",
-          "kind": "image",
-          "psx": "comparisons/psx/pan-11.png?v=322d25b5b021",
-          "pal50": "comparisons/pal50/pan-11.png?v=27f854dea46c",
-          "pal60": null
-        },
-        {
-          "id": "pan-12-image",
-          "title": "Snowfield · west ridge",
-          "note": "Left turn at the opening. The paired views use the nearest available camera headings.",
-          "kind": "image",
-          "psx": "comparisons/psx/pan-12.png?v=caf0317bac81",
-          "pal50": "comparisons/pal50/pan-12.png?v=4710b0d9d11a",
-          "pal60": null
-        },
-        {
-          "id": "stride-image",
-          "title": "Running stride",
-          "note": "Approach to the first sentry. Both runs use controller movement. Stride phase and distance differ.",
-          "kind": "image",
-          "psx": "comparisons/psx/stride.png?v=ec79e7bf964a",
-          "pal50": "comparisons/pal50/stride.png?v=95b3af98be5c",
-          "pal60": null
-        },
-        {
-          "id": "drums-image",
-          "title": "Oil drums and snow lighting",
-          "note": "Approach to the first sentry. Both runs use controller movement. Stride phase and distance differ.",
-          "kind": "image",
-          "psx": "comparisons/psx/drums.png?v=82c385df7b97",
-          "pal50": "comparisons/pal50/drums.png?v=ee0d38db756d",
-          "pal60": null
-        },
-        {
-          "id": "lock-image",
-          "title": "Target lock",
-          "note": "Ares · PSX targeting and N64 A-button lock. The guard is at a different distance.",
-          "kind": "image",
-          "psx": "comparisons/psx/lock.png?v=3e9fd81840f7",
-          "pal50": "comparisons/pal50/lock.png?v=23ac30e6c4af",
-          "pal60": null
-        },
-        {
-          "id": "barrel-image",
-          "title": "Approach to the burning drum",
-          "note": "Approach to the first drum. Controller timing and camera distance differ.",
-          "kind": "image",
-          "psx": "comparisons/psx/barrel.png?v=a38ab5691102",
-          "pal50": "comparisons/pal50/barrel.png?v=bb89203c9fcc",
-          "pal60": null
-        },
-        {
-          "id": "phone-opening-image",
-          "title": "PDA opening",
-          "note": "",
-          "kind": "image",
-          "psx": "comparisons/psx/phone-opening.png?v=33f63678334a",
-          "pal50": "comparisons/pal50/phone-opening.png?v=b450740db85c",
-          "pal60": null
-        },
-        {
-          "id": "objectives-image",
-          "title": "Mission objectives",
-          "note": "US disc and N64 objective lists. The N64 capture follows the rifle pickup.",
-          "kind": "image",
-          "psx": "comparisons/psx/objectives.png?v=7e5edb1064a8",
-          "pal50": "comparisons/pal50/objectives.png?v=107fb9055791",
-          "pal60": null
-        },
-        {
-          "id": "options-image",
-          "title": "PDA options",
-          "note": "",
-          "kind": "image",
-          "psx": "comparisons/psx/options.png?v=ffa1c2c29c4f",
-          "pal50": "comparisons/pal50/options.png?v=fe8e2b11b048",
-          "pal60": null
-        },
-        {
-          "id": "gate-image",
-          "title": "Security gate",
-          "note": "USA disc in Ares and PAL50. The first security gate slides left. Camera distance and opening phase differ.",
-          "kind": "image",
-          "psx": "comparisons/psx/gate.png?v=fe2d9a96f49c",
-          "pal50": "comparisons/pal50/gate.png?v=eb28d5e57315",
-          "pal60": null
-        },
-        {
-          "id": "gate-opening-image",
-          "title": "Gate sliding left",
-          "note": "USA disc in Ares and PAL50. The first security gate slides left. Camera distance and opening phase differ.",
-          "kind": "image",
-          "psx": "comparisons/psx/gate-opening.png?v=0a59f9028f8c",
-          "pal50": "comparisons/pal50/gate-opening.png?v=cdd39886223b",
+          "updated": 1798830393475,
+          "psx": "comparisons/psx/gate-replay.png?v=86f61b2f599d",
+          "pal50": "comparisons/pal50/gate-replay.png?v=7849d5e08ebe",
           "pal60": null
         },
         {
@@ -426,53 +202,29 @@
           "title": "Gate open",
           "note": "USA disc in Ares and PAL50. The first security gate slides left. Camera distance and opening phase differ.",
           "kind": "image",
+          "updated": 1798830393460,
           "psx": "comparisons/psx/gate-open.png?v=5a6fcacbf931",
           "pal50": "comparisons/pal50/gate-open.png?v=3d6dd12e3452",
           "pal60": null
         },
         {
-          "id": "brief-image",
-          "title": "Mission briefing",
-          "note": "PSX briefing menu and N64 briefing playback are different points in the introduction.",
+          "id": "pan-11-image",
+          "title": "Snowfield · far trees",
+          "note": "Left turn at the opening. The paired views use the nearest available camera headings.",
           "kind": "image",
-          "psx": "comparisons/psx/brief.png?v=761ac89290df",
-          "pal50": "comparisons/pal50/brief.png?v=745e93b9df4f",
+          "updated": 1798830393438,
+          "psx": "comparisons/psx/pan-11.png?v=322d25b5b021",
+          "pal50": "comparisons/pal50/pan-11.png?v=27f854dea46c",
           "pal60": null
         },
         {
-          "id": "loading-image",
-          "title": "Military Outpost loading",
-          "note": "PSX mission card compared with the Tomorrow Never Dies HD loading artwork.",
+          "id": "pan-10-image",
+          "title": "Snowfield · shaded slope",
+          "note": "Left turn at the opening. The paired views use the nearest available camera headings.",
           "kind": "image",
-          "psx": "comparisons/psx/loading.png?v=ca38c0f3f0bd",
-          "pal50": "comparisons/pal50/loading.png?v=d88926e7afbf",
-          "pal60": null
-        },
-        {
-          "id": "combat-image",
-          "title": "Aiming · PSX lock and N64 manual",
-          "note": "",
-          "kind": "image",
-          "psx": "comparisons/psx/combat.png?v=6e249f3ddd6e",
-          "pal50": "comparisons/pal50/combat.png?v=0181886d8af8",
-          "pal60": null
-        },
-        {
-          "id": "pause-image",
-          "title": "PDA menu",
-          "note": "",
-          "kind": "image",
-          "psx": "comparisons/psx/pause.png?v=8bc834f99323",
-          "pal50": "comparisons/pal50/pause.png?v=c801d7711354",
-          "pal60": null
-        },
-        {
-          "id": "rifle-drop-image",
-          "title": "Guard falls",
-          "note": "",
-          "kind": "image",
-          "psx": "comparisons/psx/rifle-drop.png?v=5533201d348e",
-          "pal50": "comparisons/pal50/rifle-drop.png?v=62c4f3400944",
+          "updated": 1798830393390,
+          "psx": "comparisons/psx/pan-10.png?v=918002e81a37",
+          "pal50": "comparisons/pal50/pan-10.png?v=827e5f8077e4",
           "pal60": null
         },
         {
@@ -480,8 +232,49 @@
           "title": "Rifle pickup",
           "note": "",
           "kind": "image",
+          "updated": 1798830393344,
           "psx": "comparisons/psx/rifle-found.png?v=80a112282c7a",
           "pal50": "comparisons/pal50/rifle-found.png?v=f6fa189f41fb",
+          "pal60": null
+        },
+        {
+          "id": "barrel-image",
+          "title": "Approach to the burning drum",
+          "note": "Approach to the first drum. Controller timing and camera distance differ.",
+          "kind": "image",
+          "updated": 1798830393327,
+          "psx": "comparisons/psx/barrel.png?v=a38ab5691102",
+          "pal50": "comparisons/pal50/barrel.png?v=bb89203c9fcc",
+          "pal60": null
+        },
+        {
+          "id": "pan-9-image",
+          "title": "Snowfield · pink highlights",
+          "note": "Left turn at the opening. The paired views use the nearest available camera headings.",
+          "kind": "image",
+          "updated": 1798830393310,
+          "psx": "comparisons/psx/pan-9.png?v=874cbaf2c63b",
+          "pal50": "comparisons/pal50/pan-9.png?v=11efb959d6dd",
+          "pal60": null
+        },
+        {
+          "id": "stride-image",
+          "title": "Running stride",
+          "note": "Approach to the first sentry. Both runs use controller movement. Stride phase and distance differ.",
+          "kind": "image",
+          "updated": 1798830393271,
+          "psx": "comparisons/psx/stride.png?v=ec79e7bf964a",
+          "pal50": "comparisons/pal50/stride.png?v=95b3af98be5c",
+          "pal60": null
+        },
+        {
+          "id": "pan-12-image",
+          "title": "Snowfield · west ridge",
+          "note": "Left turn at the opening. The paired views use the nearest available camera headings.",
+          "kind": "image",
+          "updated": 1798830393255,
+          "psx": "comparisons/psx/pan-12.png?v=caf0317bac81",
+          "pal50": "comparisons/pal50/pan-12.png?v=4710b0d9d11a",
           "pal60": null
         },
         {
@@ -489,6 +282,7 @@
           "title": "Weapon selector",
           "note": "",
           "kind": "image",
+          "updated": 1798830393237,
           "psx": "comparisons/psx/rifle-hud.png?v=7c0dadc49042",
           "pal50": "comparisons/pal50/rifle-hud.png?v=5ba04bddf720",
           "pal60": null
@@ -498,17 +292,19 @@
           "title": "Equipped rifle",
           "note": "",
           "kind": "image",
+          "updated": 1798830392854,
           "psx": "comparisons/psx/rifle-equipped.png?v=e4f19b0bca9b",
           "pal50": "comparisons/pal50/rifle-equipped.png?v=0e36c7e29bfd",
           "pal60": null
         },
         {
-          "id": "rifle-fire-image",
-          "title": "Muzzle flash",
-          "note": "",
+          "id": "snow-drift-image",
+          "title": "Snowfield · light snowfall",
+          "note": "Stationary opening views. Compare flake size and density against the trees. Weather timing differs.",
           "kind": "image",
-          "psx": "comparisons/psx/rifle-fire.png?v=5c57f09c1d69",
-          "pal50": "comparisons/pal50/rifle-fire.png?v=011ecf66f43a",
+          "updated": 1798830392837,
+          "psx": "comparisons/psx/snow-drift.png?v=f23b46db0fbe",
+          "pal50": "comparisons/pal50/snow-drift.png?v=5a141a478c15",
           "pal60": null
         },
         {
@@ -516,8 +312,269 @@
           "title": "Empty rifle · PK7 fallback",
           "note": "",
           "kind": "image",
+          "updated": 1798830392809,
           "psx": "comparisons/psx/rifle-empty.png?v=1fa2151cf184",
           "pal50": "comparisons/pal50/rifle-empty.png?v=95d495fe4aed",
+          "pal60": null
+        },
+        {
+          "id": "options-image",
+          "title": "PDA options",
+          "note": "",
+          "kind": "image",
+          "updated": 1798830392793,
+          "psx": "comparisons/psx/options.png?v=ffa1c2c29c4f",
+          "pal50": "comparisons/pal50/options.png?v=fe8e2b11b048",
+          "pal60": null
+        },
+        {
+          "id": "rifle-drop-image",
+          "title": "Guard falls",
+          "note": "",
+          "kind": "image",
+          "updated": 1798830392719,
+          "psx": "comparisons/psx/rifle-drop.png?v=5533201d348e",
+          "pal50": "comparisons/pal50/rifle-drop.png?v=62c4f3400944",
+          "pal60": null
+        },
+        {
+          "id": "roof-image",
+          "title": "Snowfield entry",
+          "note": "Compare the broken trunk on the right and the snow in the foreground. PAL50 uses the original snow textures and terrain shading without circular tree shadows.",
+          "kind": "image",
+          "updated": 1798830392666,
+          "psx": "comparisons/psx/roof.png?v=42563e9492a1",
+          "pal50": "comparisons/pal50/roof.png?v=49e6e179740f",
+          "pal60": null
+        },
+        {
+          "id": "reach-image",
+          "title": "Gate · hand interaction",
+          "note": "PSX Circle +1.0 s and PAL50 A +1.05 s. The candidate uses a reach selected by wrist motion.",
+          "kind": "image",
+          "updated": 1798830392621,
+          "psx": "comparisons/psx/reach.png?v=0eded87c0ce2",
+          "pal50": "comparisons/pal50/reach.png?v=05abea7b908c",
+          "pal60": null
+        },
+        {
+          "id": "moving-fire-image",
+          "title": "Firing while advancing",
+          "note": "Forward and fire held together. The PAL50 camera rises and swings to the side near the fence. The PSX camera is already past the gate.",
+          "kind": "image",
+          "updated": 1798830392563,
+          "psx": "comparisons/psx/moving-fire.png?v=86f61b2f599d",
+          "pal50": "comparisons/pal50/moving-fire.png?v=c27200419f13",
+          "pal60": null
+        },
+        {
+          "id": "combat-image",
+          "title": "Aiming · PSX lock and N64 manual",
+          "note": "",
+          "kind": "image",
+          "updated": 1798830392531,
+          "psx": "comparisons/psx/combat.png?v=6e249f3ddd6e",
+          "pal50": "comparisons/pal50/combat.png?v=0181886d8af8",
+          "pal60": null
+        },
+        {
+          "id": "reach-return-image",
+          "title": "Gate · hand recovery",
+          "note": "The hand follows the sliding gate. Both shots are about 1.4 seconds after pressing the action button.",
+          "kind": "image",
+          "updated": 1798830392469,
+          "psx": "comparisons/psx/reach-return.png?v=0c654a5a3e99",
+          "pal50": "comparisons/pal50/reach-return.png?v=ca43f87e407e",
+          "pal60": null
+        },
+        {
+          "id": "lock-image",
+          "title": "Target lock",
+          "note": "Ares · PSX targeting and N64 A-button lock. The guard is at a different distance.",
+          "kind": "image",
+          "updated": 1798830392424,
+          "psx": "comparisons/psx/lock.png?v=3e9fd81840f7",
+          "pal50": "comparisons/pal50/lock.png?v=23ac30e6c4af",
+          "pal60": null
+        },
+        {
+          "id": "pan-3-image",
+          "title": "Snowfield · distant haze",
+          "note": "Left turn at the opening. The paired views use the nearest available camera headings.",
+          "kind": "image",
+          "updated": 1798830392407,
+          "psx": "comparisons/psx/pan-3.png?v=a162a86e6318",
+          "pal50": "comparisons/pal50/pan-3.png?v=387873e457b4",
+          "pal60": null
+        },
+        {
+          "id": "gate-image",
+          "title": "Security gate",
+          "note": "USA disc in Ares and PAL50. The first security gate slides left. Camera distance and opening phase differ.",
+          "kind": "image",
+          "updated": 1798830392358,
+          "psx": "comparisons/psx/gate.png?v=fe2d9a96f49c",
+          "pal50": "comparisons/pal50/gate.png?v=eb28d5e57315",
+          "pal60": null
+        },
+        {
+          "id": "pan-2-image",
+          "title": "Snowfield · first turn",
+          "note": "Left turn at the opening. The paired views use the nearest available camera headings.",
+          "kind": "image",
+          "updated": 1798830392341,
+          "psx": "comparisons/psx/pan-2.png?v=663fd851105c",
+          "pal50": "comparisons/pal50/pan-2.png?v=501aa2caae1e",
+          "pal60": null
+        },
+        {
+          "id": "rifle-fire-image",
+          "title": "Muzzle flash",
+          "note": "",
+          "kind": "image",
+          "updated": 1798830392309,
+          "psx": "comparisons/psx/rifle-fire.png?v=5c57f09c1d69",
+          "pal50": "comparisons/pal50/rifle-fire.png?v=011ecf66f43a",
+          "pal60": null
+        },
+        {
+          "id": "gate-opening-image",
+          "title": "Gate sliding left",
+          "note": "USA disc in Ares and PAL50. The first security gate slides left. Camera distance and opening phase differ.",
+          "kind": "image",
+          "updated": 1798830392261,
+          "psx": "comparisons/psx/gate-opening.png?v=0a59f9028f8c",
+          "pal50": "comparisons/pal50/gate-opening.png?v=cdd39886223b",
+          "pal60": null
+        },
+        {
+          "id": "light-rest-image",
+          "title": "Snowfield · firelight",
+          "note": "",
+          "kind": "image",
+          "updated": 1798830392222,
+          "psx": "comparisons/psx/light-rest.png?v=119da5bc0969",
+          "pal50": "comparisons/pal50/light-rest.png?v=b2ea5e485362",
+          "pal60": null
+        },
+        {
+          "id": "drums-image",
+          "title": "Oil drums and snow lighting",
+          "note": "Approach to the first sentry. Both runs use controller movement. Stride phase and distance differ.",
+          "kind": "image",
+          "updated": 1798830392206,
+          "psx": "comparisons/psx/drums.png?v=82c385df7b97",
+          "pal50": "comparisons/pal50/drums.png?v=ee0d38db756d",
+          "pal60": null
+        },
+        {
+          "id": "pan-5-image",
+          "title": "Snowfield · tree shadow",
+          "note": "Tree bases during a controller turn. Compare snow grain and ground shading. Camera headings differ slightly.",
+          "kind": "image",
+          "updated": 1798830392189,
+          "psx": "comparisons/psx/pan-5.png?v=4f456bdb044b",
+          "pal50": "comparisons/pal50/pan-5.png?v=5ea8239a84ce",
+          "pal60": null
+        },
+        {
+          "id": "pan-4-image",
+          "title": "Snowfield · light pool",
+          "note": "Left turn at the opening. The paired views use the nearest available camera headings.",
+          "kind": "image",
+          "updated": 1798830392173,
+          "psx": "comparisons/psx/pan-4.png?v=16b5597e504b",
+          "pal50": "comparisons/pal50/pan-4.png?v=0b2829fb3f3f",
+          "pal60": null
+        },
+        {
+          "id": "pan-6-image",
+          "title": "Snowfield · ridge lighting",
+          "note": "Left turn at the opening. The paired views use the nearest available camera headings.",
+          "kind": "image",
+          "updated": 1798830392148,
+          "psx": "comparisons/psx/pan-6.png?v=c8c4d314edc2",
+          "pal50": "comparisons/pal50/pan-6.png?v=9ff6af79f7d4",
+          "pal60": null
+        },
+        {
+          "id": "pan-7-image",
+          "title": "Snowfield · foreground trunk",
+          "note": "Tree bases during a controller turn. Compare snow grain and ground shading. Camera headings differ slightly.",
+          "kind": "image",
+          "updated": 1798830392052,
+          "psx": "comparisons/psx/pan-7.png?v=1b2a74cb79f1",
+          "pal50": "comparisons/pal50/pan-7.png?v=1f695b308a80",
+          "pal60": null
+        },
+        {
+          "id": "loading-image",
+          "title": "Military Outpost loading",
+          "note": "PSX mission card compared with the Tomorrow Never Dies HD loading artwork.",
+          "kind": "image",
+          "updated": 1798828762338,
+          "psx": "comparisons/psx/loading.png?v=ca38c0f3f0bd",
+          "pal50": "comparisons/pal50/loading.png?v=d88926e7afbf",
+          "pal60": null
+        },
+        {
+          "id": "pause-image",
+          "title": "PDA menu",
+          "note": "",
+          "kind": "image",
+          "updated": 1798828762079,
+          "psx": "comparisons/psx/pause.png?v=8bc834f99323",
+          "pal50": "comparisons/pal50/pause.png?v=c801d7711354",
+          "pal60": null
+        },
+        {
+          "id": "brief-image",
+          "title": "Mission briefing",
+          "note": "PSX briefing menu and N64 briefing playback are different points in the introduction.",
+          "kind": "image",
+          "updated": 1798828761697,
+          "psx": "comparisons/psx/brief.png?v=761ac89290df",
+          "pal50": "comparisons/pal50/brief.png?v=745e93b9df4f",
+          "pal60": null
+        },
+        {
+          "id": "objectives-image",
+          "title": "Mission objectives",
+          "note": "US disc and N64 objective lists. The N64 capture follows the rifle pickup.",
+          "kind": "image",
+          "updated": 1798828761479,
+          "psx": "comparisons/psx/objectives.png?v=7e5edb1064a8",
+          "pal50": "comparisons/pal50/objectives.png?v=107fb9055791",
+          "pal60": null
+        },
+        {
+          "id": "phone-opening-image",
+          "title": "PDA opening",
+          "note": "",
+          "kind": "image",
+          "updated": 1798828761385,
+          "psx": "comparisons/psx/phone-opening.png?v=33f63678334a",
+          "pal50": "comparisons/pal50/phone-opening.png?v=b450740db85c",
+          "pal60": null
+        },
+        {
+          "id": "roof-previous-image",
+          "title": "Snowfield · previous tree shadows",
+          "note": "Earlier PAL50 build with extra circular shadows and smooth snow. The PSX reference is the same frame as Snowfield entry.",
+          "kind": "image",
+          "updated": 1798821168817,
+          "psx": "comparisons/psx/roof-previous.png?v=42563e9492a1",
+          "pal50": "comparisons/pal50/roof-previous.png?v=b2c889260161",
+          "pal60": null
+        },
+        {
+          "id": "rifle-video",
+          "title": "Rifle sequence",
+          "note": "Silent 4:3 captures, synchronized by elapsed time. Guard and pickup timings differ.",
+          "kind": "video",
+          "updated": 1798830393024,
+          "psx": "comparisons/psx/rifle.mp4?v=1687f0aa5175",
+          "pal50": "comparisons/pal50/rifle.mp4?v=979c2b16fdbf",
           "pal60": null
         }
       ]
