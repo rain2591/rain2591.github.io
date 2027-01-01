@@ -1,0 +1,476 @@
+{
+  "updated": "2027-01-01T18:09:04+00:00",
+  "runs": [
+    {
+      "id": "TND-L05-Outpost",
+      "title": "Military Outpost (L05) · Mission 01",
+      "notes": "USA disc and PAL50 in Ares · 4:3 captures matched by action or location. Angles and timing vary.",
+      "status": "Mission passed",
+      "scenes": [
+        {
+          "id": "roof-image",
+          "title": "Snowfield entry",
+          "note": "Compare the broken trunk on the right and the snow in the foreground. PAL50 uses the original snow textures and terrain shading without circular tree shadows.",
+          "kind": "image",
+          "psx": "comparisons/psx/roof.png?v=42563e9492a1",
+          "pal50": "comparisons/pal50/roof.png?v=76eb47a20d1a",
+          "pal60": null
+        },
+        {
+          "id": "rifle-video",
+          "title": "Rifle sequence",
+          "note": "Silent 4:3 captures, synchronized by elapsed time. Guard and pickup timings differ.",
+          "kind": "video",
+          "psx": "comparisons/psx/rifle.mp4?v=1687f0aa5175",
+          "pal50": "comparisons/pal50/rifle.mp4?v=185cc5666587",
+          "pal60": null
+        },
+        {
+          "id": "gate-replay-image",
+          "title": "Gate · camera after opening",
+          "note": "Forward motion and fire past the gate. Controller runs aligned by action, with different distances to the gate.",
+          "kind": "image",
+          "psx": "comparisons/psx/gate-replay.png?v=86f61b2f599d",
+          "pal50": "comparisons/pal50/gate-replay.png?v=adae4f1f536a",
+          "pal60": null
+        },
+        {
+          "id": "tower-stairs-image",
+          "title": "First tower · switchback",
+          "note": "First watchtower from different angles. The N64 camera rises above the landing. The stair mesh has 18 solid-colour faces with no texture coordinates.",
+          "kind": "image",
+          "psx": "comparisons/psx/tower-stairs.png?v=848efbae3300",
+          "pal50": "comparisons/pal50/tower-stairs.png?v=7f450df0fc15",
+          "pal60": null
+        },
+        {
+          "id": "tower-view-image",
+          "title": "First tower · deck",
+          "note": "First watchtower from different angles. The N64 camera rises above the landing. The stair mesh has 18 solid-colour faces with no texture coordinates.",
+          "kind": "image",
+          "psx": "comparisons/psx/tower-view.png?v=3dd798f21ce6",
+          "pal50": "comparisons/pal50/tower-view.png?v=61e95622b70f",
+          "pal60": null
+        },
+        {
+          "id": "tower-drum-image",
+          "title": "Second tower · blocked passage",
+          "note": "Compare the fence, drum and tower. The camera angles differ. PSX damage behaviour is unconfirmed.",
+          "kind": "image",
+          "psx": "comparisons/psx/tower-drum.png?v=4bc7749883d2",
+          "pal50": "comparisons/pal50/tower-drum.png?v=f1394d25fea8",
+          "pal60": null
+        },
+        {
+          "id": "draw-rifle-image",
+          "title": "Weapon switch · rifle",
+          "note": "First rifle switch. The PAL50 draw uses the arm rig while the player retains control.",
+          "kind": "image",
+          "psx": "comparisons/psx/draw-rifle.png?v=7c0dadc49042",
+          "pal50": "comparisons/pal50/draw-rifle.png?v=af444bf9ed97",
+          "pal60": null
+        },
+        {
+          "id": "outpost-truck-image",
+          "title": "Transport truck · texture mapping",
+          "note": "Truck and adjacent structures. Compare texture placement from different approach angles.",
+          "kind": "image",
+          "psx": "comparisons/psx/outpost-truck.png?v=4c4924b49cda",
+          "pal50": "comparisons/pal50/outpost-truck.png?v=e089bbc69deb",
+          "pal60": null
+        },
+        {
+          "id": "pad-approach-image",
+          "title": "Landing pad · burning drum",
+          "note": "Follow the cliff toward the burning drum and fenced landing pad. Guard positions differ.",
+          "kind": "image",
+          "psx": "comparisons/psx/pad-approach.png?v=c2bd70a05842",
+          "pal50": "comparisons/pal50/pad-approach.png?v=df54b9c6ed8d",
+          "pal60": null
+        },
+        {
+          "id": "reach-image",
+          "title": "Gate · hand interaction",
+          "note": "PSX Circle +1.0 s and PAL50 A +1.05 s. The candidate uses a reach selected by wrist motion.",
+          "kind": "image",
+          "psx": "comparisons/psx/reach.png?v=a2eaed316187",
+          "pal50": "comparisons/pal50/reach.png?v=11204563783c",
+          "pal60": null
+        },
+        {
+          "id": "moving-fire-image",
+          "title": "Firing while advancing",
+          "note": "Forward and fire held together. PSX is past the gate. PAL50 shows the open snowfield because the fence blocks the chase camera beyond the gate.",
+          "kind": "image",
+          "psx": "comparisons/psx/moving-fire.png?v=86f61b2f599d",
+          "pal50": "comparisons/pal50/moving-fire.png?v=07af48e148e6",
+          "pal60": null
+        },
+        {
+          "id": "warm-snow-image",
+          "title": "Firelight and drifting snow",
+          "note": "Opening view. PAL50 uses two feathered light layers per fire and shared wind across the snow particles.",
+          "kind": "image",
+          "psx": "comparisons/psx/warm-snow.png?v=02edcb84baa3",
+          "pal50": "comparisons/pal50/warm-snow.png?v=bc926ecadb5a",
+          "pal60": null
+        },
+        {
+          "id": "roof-previous-image",
+          "title": "Snowfield · previous tree shadows",
+          "note": "Earlier PAL50 build with extra circular shadows and smooth snow. The PSX reference is the same frame as Snowfield entry.",
+          "kind": "image",
+          "psx": "comparisons/psx/roof-previous.png?v=42563e9492a1",
+          "pal50": "comparisons/pal50/roof-previous.png?v=b2c889260161",
+          "pal60": null
+        },
+        {
+          "id": "light-rest-image",
+          "title": "Snowfield · firelight",
+          "note": "",
+          "kind": "image",
+          "psx": "comparisons/psx/light-rest.png?v=119da5bc0969",
+          "pal50": "comparisons/pal50/light-rest.png?v=67e37f54023c",
+          "pal60": null
+        },
+        {
+          "id": "snow-drift-image",
+          "title": "Snowfield · light snowfall",
+          "note": "Stationary opening views. Compare flake size and density against the trees. Weather timing differs.",
+          "kind": "image",
+          "psx": "comparisons/psx/snow-drift.png?v=f23b46db0fbe",
+          "pal50": "comparisons/pal50/snow-drift.png?v=16c16953cde1",
+          "pal60": null
+        },
+        {
+          "id": "pan-2-image",
+          "title": "Snowfield · first turn",
+          "note": "Left turn at the opening. The paired views use the nearest available camera headings.",
+          "kind": "image",
+          "psx": "comparisons/psx/pan-2.png?v=663fd851105c",
+          "pal50": "comparisons/pal50/pan-2.png?v=3fb85ec86523",
+          "pal60": null
+        },
+        {
+          "id": "pan-3-image",
+          "title": "Snowfield · distant haze",
+          "note": "Left turn at the opening. The paired views use the nearest available camera headings.",
+          "kind": "image",
+          "psx": "comparisons/psx/pan-3.png?v=a162a86e6318",
+          "pal50": "comparisons/pal50/pan-3.png?v=d96e50e8dd88",
+          "pal60": null
+        },
+        {
+          "id": "pan-4-image",
+          "title": "Snowfield · light pool",
+          "note": "Left turn at the opening. The paired views use the nearest available camera headings.",
+          "kind": "image",
+          "psx": "comparisons/psx/pan-4.png?v=16b5597e504b",
+          "pal50": "comparisons/pal50/pan-4.png?v=96c2fb83acf5",
+          "pal60": null
+        },
+        {
+          "id": "pan-5-image",
+          "title": "Snowfield · tree shadow",
+          "note": "Tree bases during a controller turn. Compare snow grain and ground shading. Camera headings differ slightly.",
+          "kind": "image",
+          "psx": "comparisons/psx/pan-5.png?v=4f456bdb044b",
+          "pal50": "comparisons/pal50/pan-5.png?v=ec59816404e5",
+          "pal60": null
+        },
+        {
+          "id": "pan-6-image",
+          "title": "Snowfield · ridge lighting",
+          "note": "Left turn at the opening. The paired views use the nearest available camera headings.",
+          "kind": "image",
+          "psx": "comparisons/psx/pan-6.png?v=c8c4d314edc2",
+          "pal50": "comparisons/pal50/pan-6.png?v=3aa373bc6826",
+          "pal60": null
+        },
+        {
+          "id": "pan-7-image",
+          "title": "Snowfield · foreground trunk",
+          "note": "Tree bases during a controller turn. Compare snow grain and ground shading. Camera headings differ slightly.",
+          "kind": "image",
+          "psx": "comparisons/psx/pan-7.png?v=1b2a74cb79f1",
+          "pal50": "comparisons/pal50/pan-7.png?v=7ef666d91601",
+          "pal60": null
+        },
+        {
+          "id": "pan-9-image",
+          "title": "Snowfield · pink highlights",
+          "note": "Left turn at the opening. The paired views use the nearest available camera headings.",
+          "kind": "image",
+          "psx": "comparisons/psx/pan-9.png?v=874cbaf2c63b",
+          "pal50": "comparisons/pal50/pan-9.png?v=24b3c943c1c0",
+          "pal60": null
+        },
+        {
+          "id": "pan-10-image",
+          "title": "Snowfield · shaded slope",
+          "note": "Left turn at the opening. The paired views use the nearest available camera headings.",
+          "kind": "image",
+          "psx": "comparisons/psx/pan-10.png?v=918002e81a37",
+          "pal50": "comparisons/pal50/pan-10.png?v=f7154fa54993",
+          "pal60": null
+        },
+        {
+          "id": "pan-11-image",
+          "title": "Snowfield · far trees",
+          "note": "Left turn at the opening. The paired views use the nearest available camera headings.",
+          "kind": "image",
+          "psx": "comparisons/psx/pan-11.png?v=322d25b5b021",
+          "pal50": "comparisons/pal50/pan-11.png?v=b0fcebca3537",
+          "pal60": null
+        },
+        {
+          "id": "pan-12-image",
+          "title": "Snowfield · west ridge",
+          "note": "Left turn at the opening. The paired views use the nearest available camera headings.",
+          "kind": "image",
+          "psx": "comparisons/psx/pan-12.png?v=caf0317bac81",
+          "pal50": "comparisons/pal50/pan-12.png?v=6dc22e912be2",
+          "pal60": null
+        },
+        {
+          "id": "stride-image",
+          "title": "Running stride",
+          "note": "Approach to the first sentry. Both runs use controller movement. Stride phase and distance differ.",
+          "kind": "image",
+          "psx": "comparisons/psx/stride.png?v=ec79e7bf964a",
+          "pal50": "comparisons/pal50/stride.png?v=4de990f6bd99",
+          "pal60": null
+        },
+        {
+          "id": "drums-image",
+          "title": "Oil drums and snow lighting",
+          "note": "Approach to the first sentry. Both runs use controller movement. Stride phase and distance differ.",
+          "kind": "image",
+          "psx": "comparisons/psx/drums.png?v=82c385df7b97",
+          "pal50": "comparisons/pal50/drums.png?v=a5af4bfc0b3e",
+          "pal60": null
+        },
+        {
+          "id": "lock-image",
+          "title": "Target lock",
+          "note": "Ares · PSX targeting and N64 A-button lock. The guard is at a different distance.",
+          "kind": "image",
+          "psx": "comparisons/psx/lock.png?v=3e9fd81840f7",
+          "pal50": "comparisons/pal50/lock.png?v=502bccc1adc4",
+          "pal60": null
+        },
+        {
+          "id": "barrel-image",
+          "title": "Approach to the burning drum",
+          "note": "Approach to the first drum. Controller timing and camera distance differ.",
+          "kind": "image",
+          "psx": "comparisons/psx/barrel.png?v=a38ab5691102",
+          "pal50": "comparisons/pal50/barrel.png?v=0e3851e0c8bb",
+          "pal60": null
+        },
+        {
+          "id": "phone-opening-image",
+          "title": "PDA opening",
+          "note": "",
+          "kind": "image",
+          "psx": "comparisons/psx/phone-opening.png?v=33f63678334a",
+          "pal50": "comparisons/pal50/phone-opening.png?v=3acfb020e770",
+          "pal60": null
+        },
+        {
+          "id": "objectives-image",
+          "title": "Mission objectives",
+          "note": "US disc and N64 objective lists. The N64 capture follows the rifle pickup.",
+          "kind": "image",
+          "psx": "comparisons/psx/objectives.png?v=7e5edb1064a8",
+          "pal50": "comparisons/pal50/objectives.png?v=5dc190644db6",
+          "pal60": null
+        },
+        {
+          "id": "options-image",
+          "title": "PDA options",
+          "note": "",
+          "kind": "image",
+          "psx": "comparisons/psx/options.png?v=ffa1c2c29c4f",
+          "pal50": "comparisons/pal50/options.png?v=5ebcafbed53f",
+          "pal60": null
+        },
+        {
+          "id": "gate-image",
+          "title": "Security gate",
+          "note": "USA disc in Ares and PAL50. The first security gate slides left. Camera distance and opening phase differ.",
+          "kind": "image",
+          "psx": "comparisons/psx/gate.png?v=f5c465ecf499",
+          "pal50": "comparisons/pal50/gate.png?v=74d05f42c5ea",
+          "pal60": null
+        },
+        {
+          "id": "gate-opening-image",
+          "title": "Gate sliding left",
+          "note": "USA disc in Ares and PAL50. The first security gate slides left. Camera distance and opening phase differ.",
+          "kind": "image",
+          "psx": "comparisons/psx/gate-opening.png?v=3e916c2ac777",
+          "pal50": "comparisons/pal50/gate-opening.png?v=f73fd939a455",
+          "pal60": null
+        },
+        {
+          "id": "gate-open-image",
+          "title": "Gate open",
+          "note": "USA disc in Ares and PAL50. The first security gate slides left. Camera distance and opening phase differ.",
+          "kind": "image",
+          "psx": "comparisons/psx/gate-open.png?v=9e542120e084",
+          "pal50": "comparisons/pal50/gate-open.png?v=b3eca45e18ae",
+          "pal60": null
+        },
+        {
+          "id": "brief-image",
+          "title": "Mission briefing",
+          "note": "PSX briefing menu and N64 briefing playback are different points in the introduction.",
+          "kind": "image",
+          "psx": "comparisons/psx/brief.png?v=761ac89290df",
+          "pal50": "comparisons/pal50/brief.png?v=745e93b9df4f",
+          "pal60": null
+        },
+        {
+          "id": "loading-image",
+          "title": "Military Outpost loading",
+          "note": "PSX mission card compared with the Tomorrow Never Dies HD loading artwork.",
+          "kind": "image",
+          "psx": "comparisons/psx/loading.png?v=ca38c0f3f0bd",
+          "pal50": "comparisons/pal50/loading.png?v=d88926e7afbf",
+          "pal60": null
+        },
+        {
+          "id": "combat-image",
+          "title": "Aiming · PSX lock and N64 manual",
+          "note": "",
+          "kind": "image",
+          "psx": "comparisons/psx/combat.png?v=6e249f3ddd6e",
+          "pal50": "comparisons/pal50/combat.png?v=e76971337d3f",
+          "pal60": null
+        },
+        {
+          "id": "pause-image",
+          "title": "PDA menu",
+          "note": "",
+          "kind": "image",
+          "psx": "comparisons/psx/pause.png?v=8bc834f99323",
+          "pal50": "comparisons/pal50/pause.png?v=68357350861d",
+          "pal60": null
+        },
+        {
+          "id": "rifle-drop-image",
+          "title": "Guard falls",
+          "note": "",
+          "kind": "image",
+          "psx": "comparisons/psx/rifle-drop.png?v=5533201d348e",
+          "pal50": "comparisons/pal50/rifle-drop.png?v=5edb915b51b3",
+          "pal60": null
+        },
+        {
+          "id": "rifle-found-image",
+          "title": "Rifle pickup",
+          "note": "",
+          "kind": "image",
+          "psx": "comparisons/psx/rifle-found.png?v=80a112282c7a",
+          "pal50": "comparisons/pal50/rifle-found.png?v=83a30ae59ab3",
+          "pal60": null
+        },
+        {
+          "id": "rifle-hud-image",
+          "title": "Weapon selector",
+          "note": "",
+          "kind": "image",
+          "psx": "comparisons/psx/rifle-hud.png?v=7c0dadc49042",
+          "pal50": "comparisons/pal50/rifle-hud.png?v=94b56752c7de",
+          "pal60": null
+        },
+        {
+          "id": "rifle-equipped-image",
+          "title": "Equipped rifle",
+          "note": "",
+          "kind": "image",
+          "psx": "comparisons/psx/rifle-equipped.png?v=e4f19b0bca9b",
+          "pal50": "comparisons/pal50/rifle-equipped.png?v=cceb41dd4824",
+          "pal60": null
+        },
+        {
+          "id": "rifle-fire-image",
+          "title": "Muzzle flash",
+          "note": "",
+          "kind": "image",
+          "psx": "comparisons/psx/rifle-fire.png?v=5c57f09c1d69",
+          "pal50": "comparisons/pal50/rifle-fire.png?v=109ff679b7a2",
+          "pal60": null
+        },
+        {
+          "id": "rifle-empty-image",
+          "title": "Empty rifle · PK7 fallback",
+          "note": "",
+          "kind": "image",
+          "psx": "comparisons/psx/rifle-empty.png?v=1fa2151cf184",
+          "pal50": "comparisons/pal50/rifle-empty.png?v=175cb6f4051f",
+          "pal60": null
+        }
+      ]
+    }
+  ],
+  "board": {
+    "done": [
+      "Towers and scenery PAL50 · Ares controller mission passed through both ski jumps and the finish with 8 kills and 12 health",
+      "Same ROM · All three tower vests, ground armour, ammo, reload and moving fire checked in separate controller runs",
+      "Checked 114 captures at 4:3 and paired seven views with existing USA disc footage",
+      "Second tower · Two shots cleared the drum, both flights climbed and light armour collected once in Ares",
+      "First tower · Replay reached the deck and collected the vest after the camera change",
+      "Scenery audit · 13,759 valid source triangles retained with no conversion collapses or UV clamps. One degenerate source face omitted",
+      "Added a weapon draw and blended ski steering, takeoff and landing"
+    ],
+    "todo": [
+      "Inspect the two missing texture rows and the flat pink tower surfaces against PSX",
+      "Map remaining original actions and verify inferred clips against PSX footage",
+      "A2 · Map alternate guards and verify animation offsets beyond the shared bank prefix",
+      "B1 · Verify the two-hit drum behaviour on PSX",
+      "B2 · Compare the raised switchback view against PSX from equivalent angles",
+      "C1 · Separate gate trigger distance from movement speed before changing speed",
+      "C2 · Compare the reach hand, camera obstruction and gate timing",
+      "Verify ski sentry movement and the slope lighting controller against the disc",
+      "Improve ski steering and recovery after hitting trees",
+      "Compare radar tower access and mission triggers with the PSX disc",
+      "Match remaining snow detail and brightness near tree bases",
+      "Check guard behaviour and animations against PSX footage",
+      "Measure PAL50 frame pacing on physical N64 hardware",
+      "Budget the 19 films alongside game data for a 64 MiB cartridge"
+    ],
+    "updates": [
+      {
+        "label": "Outpost · Towers and scenery",
+        "state": "Mission passed",
+        "time": 1798826937283,
+        "event": "Outpost Ares mission verified"
+      }
+    ]
+  },
+  "logs": [
+    {
+      "title": "Military Outpost (L05) · Mission 01 · PAL50",
+      "status": "Mission passed",
+      "lines": [
+        "Outpost stage 0 Approach security gate",
+        "Outpost stage 1 A  Open security gate",
+        "Outpost stage 2 B  LASER DESIGNATE DISH",
+        "Outpost stage 3 Airstrike inbound",
+        "Outpost stage 4 OBTAIN SECURITY CARD",
+        "Outpost stage 5 ESCAPE ON SKIS",
+        "Outpost ski jump 700",
+        "Outpost ski jump 892",
+        "Outpost ski finish 1031",
+        "Outpost stage 6 Mission complete",
+        "Outpost mission complete kills 8 hp 12 ticks 4259",
+        "Outpost stage 0 Approach security gate",
+        "Outpost stage 0 Approach security gate",
+        "Outpost controller mission completed",
+        "Outpost Ares mission verified"
+      ]
+    }
+  ]
+}

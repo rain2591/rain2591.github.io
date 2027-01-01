@@ -1,15 +1,536 @@
-<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Military Outpost | Development log</title>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Military Outpost · Tomorrow Never Dies</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#09141b;color:#e8f3f5;font:16px/1.5 system-ui}main{max-width:980px;margin:auto;padding:5vw}header,footer,.row{display:flex;justify-content:space-between;gap:16px;align-items:center}header,footer,small,b{font:600 12px/1.6 monospace;letter-spacing:.09em;color:#87dbd0}header{padding-bottom:15px;border-bottom:1px solid #32515a}h1{font-size:clamp(38px,7vw,76px);line-height:1;margin:40px 0 16px;letter-spacing:-.055em}p{color:#afc4ce;margin:6px 0 20px}svg{display:block;width:100%}article{background:#10232e;border:1px solid #28424f;padding:20px;margin-bottom:18px}h2{font-size:21px;margin:0 0 10px}strong{font-size:26px;display:block}progress{width:100%;accent-color:#72cbbb}section{display:grid;grid-template-columns:1fr 1fr;gap:18px}li{margin-bottom:10px}ul{padding-left:20px;color:#ccdde4}footer{flex-wrap:wrap;color:#8ea9b6}b{color:#ffc273}@media(max-width:640px){section{display:block}.row{flex-wrap:wrap}}
+*{box-sizing:border-box}
+:root{--ink:#f1f0e9;--muted:#a1abb7;--edge:#303640;--panel:#161a20;--gold:#f3c579;--mint:#81dfc6;--mono:"SFMono-Regular",Consolas,monospace}
+body{margin:0;background:radial-gradient(ellipse at 45% -15%,#222933 0,transparent 58%),#0d1014;color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh}
+header,main,footer{width:min(1540px,94%);margin:auto}
+header,.row,.tools,.group,.source,.transport,.heading,.caption,.feed,summary,footer{display:flex;align-items:center}
+header,.row,.source,.caption,.heading,summary,footer{justify-content:space-between;gap:14px}
+header{padding:18px 0;border-bottom:1px solid var(--edge)}
+.brand,.eyebrow,.source,.feed,.tag,.counter,.clock,footer,summary{font:600 11px/1.5 var(--mono);letter-spacing:.1em;text-transform:uppercase}
+.brand,.feed,.tools,.group,.transport{gap:10px}
+.brand{display:flex;align-items:center;letter-spacing:.15em}
+.mark{display:flex;gap:3px;transform:skew(-18deg);margin:0 6px 0 3px}
+.mark i{display:block;width:5px;height:19px;background:var(--gold)}
+.mark i:nth-child(2){opacity:.68}.mark i:last-child{opacity:.38}
+.feed{letter-spacing:.05em;font-weight:500;flex-wrap:wrap;justify-content:flex-end;color:var(--muted)}
+#connection{color:var(--mint);display:flex;align-items:center;gap:7px}
+#connection:before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;box-shadow:0 0 10px currentColor}
+#connection.offline{color:var(--gold)}
+#autoRefresh{padding:6px 10px;font:600 12px var(--mono);white-space:nowrap}
+#autoRefresh[aria-pressed=true]{color:var(--mint);border-color:#365851}
+@media(max-width:520px){header{flex-wrap:wrap}.feed{flex:1 1 auto}}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(28px,3vw,42px);line-height:1.12;letter-spacing:-.04em;font-weight:590}
+h2{font-size:clamp(19px,1.8vw,26px);line-height:1.2;letter-spacing:-.025em;font-weight:560;overflow-wrap:anywhere}
+h3{font-size:17px;font-weight:550;letter-spacing:-.01em}
+.eyebrow{color:var(--gold);margin-bottom:7px}
+.heading{padding:25px 0 21px;flex-wrap:wrap}
+.run{max-width:100%;min-width:min(330px,100%)}
+.run select{width:100%;max-width:min(460px,86vw);text-overflow:ellipsis}
+button,select{border:1px solid var(--edge);border-radius:7px;color:var(--ink);background:#1a1f27;padding:9px 13px;font:inherit;font-size:14px;font-weight:530;cursor:pointer;transition:background .15s,border-color .15s}
+button:hover:enabled,select:hover{background:#29313c;border-color:#5e6975}
+button:disabled{opacity:.4;cursor:default}
+button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.group{background:#0e1116;border:1px solid var(--edge);padding:3px;border-radius:9px;gap:1px}
+.group button{border-color:transparent;padding:6px 11px;color:var(--muted);background:transparent;white-space:nowrap}
+.group button[aria-pressed=true]{background:#303944;border-color:#414c58;color:var(--ink)}
+#regions button[aria-pressed=true]{color:var(--mint)}
+.tools,.row,.caption,footer{flex-wrap:wrap}
+.tools{gap:12px}
+.runline{border-left:2px solid var(--gold);padding-left:13px;display:flex;gap:10px 16px;align-items:center;flex-wrap:wrap;margin-bottom:22px;color:var(--muted);font-size:14px}
+.tag{color:var(--gold);letter-spacing:.06em}
+.tag.good{color:var(--mint)}.tag.bad{color:#ff9d8d}
+#runNote,#sceneNote{overflow-wrap:anywhere}
+#runNote{flex:1 1 320px}
+.run select{min-height:38px}
+.frame video{background:#07090b;object-fit:fill}
+.frame .preview{pointer-events:none}
+.preview:after{content:"▶";position:absolute;inset:0;display:grid;place-items:center;font-size:24px;color:white;text-shadow:0 2px 14px #000}
+.frame video{cursor:pointer}
+#playState{font-size:12px}
+@media(min-width:761px) and (max-height:850px){
+ header{padding:13px 0}.heading{padding:15px 0}.runline{margin-bottom:15px}
+}
+#runNote:empty,#sceneNote:empty{display:none}
+#coverage{margin-left:auto;display:flex;gap:12px;align-items:center;font:12px var(--mono)}
+progress{appearance:none;height:4px;width:clamp(70px,12vw,180px);border:0;background:var(--edge);border-radius:3px;overflow:hidden}
+progress::-webkit-progress-bar{background:var(--edge)}progress::-webkit-progress-value{background:var(--mint)}progress::-moz-progress-bar{background:var(--mint)}
+#workbench{padding:18px;border:1px solid var(--edge);border-radius:14px;background:#14181ee8;box-shadow:0 14px 50px #0003}
+#toolbar{margin:0 0 16px}
+#sceneId{display:flex;align-items:center;gap:13px;min-width:0;flex:1 1 250px}
+.counter,.clock{color:var(--muted);white-space:nowrap;font-weight:500;letter-spacing:.03em}
+#stage{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;position:relative;isolation:isolate}
+.frame{background:#07090b;position:relative;aspect-ratio:4/3;overflow:hidden;display:grid;place-items:center;border-radius:5px}
+.source{padding:0 2px 8px;color:var(--gold)}
+#right .source{color:var(--mint)}
+.source small{font:500 11px var(--mono);color:var(--muted);letter-spacing:.02em}
+.frame img,.frame video,.poster img{width:100%;height:100%;object-fit:fill;display:block;position:absolute;inset:0}
+.empty{display:grid;place-items:center;position:absolute;inset:0;background:repeating-linear-gradient(135deg,#0e1115 0 1px,#0a0c10 1px 12px);color:var(--muted);font-size:14px;text-align:center;padding:10px}
+#stage.wipe{display:block;aspect-ratio:4/3;width:min(100%,86vh);margin:auto;--split:50%}
+.wipe .side,.wipe .frame{position:absolute;inset:0}
+.wipe #left{z-index:2;clip-path:inset(0 calc(100% - var(--split)) 0 0)}
+.wipe .source{position:absolute;left:12px;top:12px;z-index:3;padding:5px 9px;background:#080b0ecc;border:1px solid #ffffff26;border-radius:5px}
+.wipe #right .source{left:auto;right:12px}
+.wipe .source small{display:none}
+#split,#handle{display:none}
+.wipe #split{display:block;position:absolute;inset:0;width:100%;height:100%;opacity:0;z-index:5;margin:0;cursor:ew-resize;touch-action:pan-y}
+.wipe #handle{position:absolute;display:block;top:0;bottom:0;left:var(--split);width:2px;background:var(--ink);box-shadow:0 0 5px #0009;z-index:4;pointer-events:none;transform:translateX(-50%)}
+#handle:after{content:"‹  ›";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:36px;height:36px;background:var(--ink);color:#091315;border-radius:50%;text-align:center;font:bold 22px/34px system-ui;box-shadow:0 2px 12px #0006}
+#split:focus-visible+#handle:after{outline:3px solid var(--gold);outline-offset:4px}
+.caption{font-size:14px;color:var(--muted);padding-top:14px}
+#sceneNote{flex:1 1 250px}
+#lightSamples{margin:0 0 12px;font-size:12px}
+#lightSamples summary{cursor:pointer;color:#a7b7c4;padding:6px 0}
+.lightRow{display:grid;grid-template-columns:4em repeat(3,1fr);align-items:center;gap:5px;margin-top:6px;font-variant-numeric:tabular-nums}
+.lightChip{border-top:6px solid;border-radius:3px;padding-top:3px;font-size:clamp(10px,2.3vw,12px)}
+.nav{display:flex;align-items:center;gap:7px;margin-left:auto}
+.nav button{font-size:17px;padding:4px 13px}
+.transport{padding-top:15px;flex-wrap:wrap;gap:12px}
+#play{background:var(--ink);color:#14181e;min-width:90px}
+#play:hover{background:var(--gold)}
+#seek{flex:1 1 160px;accent-color:var(--mint);min-width:60px;cursor:pointer}
+#playState{font-size:13px;color:var(--muted)}
+#sound{font-size:13px}
+[hidden]{display:none!important}
+section{margin-top:25px}
+#gallery{display:flex;overflow-x:auto;gap:12px;padding:12px 2px 15px;scrollbar-color:#454d56 transparent;scrollbar-width:thin;scroll-snap-type:x proximity}
+.card{display:block;padding:5px 5px 8px;flex:0 0 clamp(135px,13vw,188px);min-width:0;text-align:left;background:var(--panel);scroll-snap-align:start}
+.card[aria-current=true]{border-color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold);color:var(--gold)}
+.poster{position:relative;display:grid;place-items:center;aspect-ratio:4/3;border-radius:4px;overflow:hidden;background:#0b0e12;color:var(--muted);font:11px var(--mono)}
+.poster span{position:absolute;left:6px;bottom:6px;color:white;background:#08090cd9;padding:2px 5px;border-radius:3px;font:11px var(--mono)}
+.card strong{font-weight:500;padding:8px 3px 0;display:block;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+#logs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(400px,100%),1fr));gap:12px;margin-top:12px}
+details{min-width:0;border-radius:8px;border:1px solid var(--edge);background:#11151b;overflow:hidden}
+summary{cursor:pointer;padding:12px 14px;letter-spacing:.04em;font-size:12px}
+summary:before{content:"›";color:var(--muted)}details[open] summary:before{transform:rotate(90deg)}
+summary .tag{margin-left:auto}
+pre{margin:0;max-height:215px;overflow:auto;padding:14px;background:#090c10;border-top:1px solid var(--edge);color:#c1cbd5;font:12px/1.65 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere}
+footer{margin-top:25px;padding:18px 0 27px;border-top:1px solid var(--edge);color:var(--muted);font-weight:400;letter-spacing:.03em}
+@media(max-width:760px){
+header{gap:12px}.feed{font-size:10px;gap:2px 10px}#updated{display:none}
+.heading{padding:18px 0 15px}.run{flex:1 1 100%}.run select{max-width:100%}
+#workbench{padding:11px}.tools{gap:6px;width:100%;justify-content:space-between}
+.group button{padding:6px 8px;font-size:13px}#coverage{margin-left:0}
+#stage:not(.wipe){grid-template-columns:1fr}.caption{gap:9px}.runline{margin-bottom:14px}
+#sound{max-width:120px}footer{font-size:10px}
+}
+@media(max-width:410px){.group button{padding:5px;font-size:12px}.brand{font-size:10px}.source{font-size:10px}}
+#board{margin:16px 0 22px}
+#board .row{flex-wrap:wrap;gap:6px}
+#board h3{margin:0}
+#boardGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}
+#board summary{justify-content:flex-start}
+#board summary b{margin-left:auto;color:var(--muted)}
+#board details:first-child summary{color:var(--mint)}
+#board details:nth-child(2) summary{color:var(--gold)}
+#board ul{margin:0;padding:0 14px 10px 30px}
+#board li{font-size:14px;margin:0 0 7px}
+#board small{display:block;color:var(--muted);font:12px/1.5 var(--mono)}
+#news{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;margin-top:8px;font-size:14px;overflow-wrap:anywhere}
+#news strong{color:var(--mint)}
+#board .counter{letter-spacing:.03em}
+@media(max-width:850px){#boardGrid{grid-template-columns:1fr}#news{gap:4px 10px}}
 </style>
-<main><header><span>OUTPOST / DEVELOPMENT LOG</span><span>N64 · PAL50</span></header><h1>Military Outpost</h1><p>Tomorrow Never Dies · Unofficial homebrew project</p>
-<svg viewBox="0 0 900 126" aria-hidden="true"><path fill="#243f53" d="M0 106L122 40 170 66 274 14 435 105 512 83 620 113 765 25 900 97V126H0"/><path fill="#618698" d="M80 63L122 40 170 66 124 53 115 64 109 55ZM205 49L274 14 351 58 282 34 264 46 260 33ZM692 69L765 25 844 67 764 42 754 53 750 45Z"/><path fill="#10232e" d="M0 85L194 109 341 65 530 115 711 92 900 61V126H0"/><g stroke="#aecbd3" fill="none" stroke-width="3"><path d="M562 111L580 66 604 111M539 23Q531 113 626 49Z M539 23L592 7 626 49M583 36L592 7"/></g><circle cx="592" cy="7" r="5" fill="#ff935e"/></svg>
-<article><div class=row><h2>Controller replay</h2><b id=state>AWAITING UPDATE</b></div><p id=phase>Ares · Port 1 · No route assistance</p><progress id=bar max=6 value=0></progress><div id=detail></div></article>
-<section><article><small>01 / IMPORT</small><strong>266 placements</strong><ul><li>236 scenery records, 23 actors and 7 controllers.</li><li>53 truck texture mappings corrected in the candidate.</li><li>13,759 valid triangles retained. No collapsed faces or clamped UVs in the packed scenery audit.</li></ul></article><article><small>02 / PLAY TESTS</small><strong>Equipment and motion</strong><ul><li>First tower armour collected once over two passes.</li><li id=vest>Other armour checks in progress.</li><li>Added weapon draw, ski lean and airborne transitions.</li></ul></article></section>
-<h2>Open checks</h2><p>The drum at the second tower can now be destroyed. Its original damage threshold is unconfirmed. Animation assignments and visual parity still need review. Emulator results do not measure physical console performance.</p>
-<footer><span id=time>Checking test status…</span><span>Public status only · No game downloads</span></footer></main>
+</head>
+<body>
+<header>
+<div class="brand"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>Level Studio</div>
+<div class="feed"><span id="connection" role="status">Connecting</span><time id="updated"></time><button id="autoRefresh" type="button" aria-label="Auto-refresh" aria-pressed="true">Auto-refresh On</button></div>
+</header>
+<main>
+<section id="board" hidden>
+<div class="row"><h3>Live project updates</h3><span class="counter">Military Outpost · <span class="interval">Refresh every 60 s</span></span></div>
+<div id="news" role="status"></div>
+<div id="boardGrid">
+<details><summary>Completed <b id="doneCount"></b></summary><ul id="doneList"></ul></details>
+<details><summary>Still to do <b id="todoCount"></b></summary><ul id="todoList"></ul></details>
+</div></section>
+<div class="heading">
+<div><div class="eyebrow">Tomorrow Never Dies · Unofficial homebrew project</div><h1>Military Outpost</h1></div>
+<div class="run"><label for="run" class="eyebrow">Test run</label><br><select id="run"><option>Waiting for a run</option></select></div>
+</div>
+<div class="runline"><span class="tag" id="status">Pending</span><span id="runNote"></span><div id="coverage"><span id="count">0 paired scenes</span><progress value="0" max="1" aria-label="Scenes with both captures" id="progress"></progress></div></div>
+<section id="mission" hidden><div class="runline">
+<span class="eyebrow">PAL50 · controller only</span><strong id="objective"></strong>
+<progress id="milestones" max="9" value="0" aria-label="Mission stages reached"></progress>
+<span id="health"></span></div></section>
+<div id="workbench">
+<div class="row" id="toolbar">
+<div id="sceneId"><span class="counter" id="index"></span><h2 id="title">Waiting for captures</h2></div>
+<div class="tools">
+<div class="group" id="regions" role="group" aria-label="N64 video standard">
+<button data-value="pal50" aria-pressed="true">PAL50</button>
+</div>
+<div class="group" id="mode" role="group" aria-label="Comparison layout">
+<button data-value="pair" aria-pressed="true">Side by side</button><button data-value="wipe" aria-pressed="false">Slider</button>
+</div>
+</div>
+</div>
+<div id="stage">
+<div class="side" id="left"><div class="source">PSX · Reference <small id="leftInfo"></small></div><div class="frame"><span class="empty">Waiting for PSX</span></div></div>
+<div class="side" id="right"><div class="source"><span id="rightLabel">N64 · PAL50</span><small id="rightInfo"></small></div><div class="frame"><span class="empty">Waiting for N64</span></div></div>
+<input id="split" type="range" min="0" max="100" value="50" aria-label="PSX portion of the comparison"><span id="handle"></span>
+</div>
+<div class="transport" id="transport" hidden>
+<button id="play" disabled>Play</button>
+<span class="clock" id="elapsed">0:00.0</span>
+<input id="seek" type="range" min="0" max="1" step=".01" value="0" aria-label="Seek both recordings" disabled>
+<span class="clock" id="duration">0:00.0</span>
+<select id="sound" hidden aria-label="Audio source"><option value="off">Muted</option><option value="left">PSX audio</option><option value="right">N64 audio</option></select>
+<span id="playState" role="status"></span>
+</div>
+<details id="lightSamples" hidden><summary>Compare snow lighting · median RGB</summary>
+<div class="lightRow"><span></span><span>Left pool</span><span>Right pool</span><span>Near snow</span></div>
+<div class="lightRow" id="leftLight"></div><div class="lightRow" id="rightLight"></div></details>
+<div class="caption"><p id="sceneNote"></p><div class="nav"><button id="prev" title="Previous scene (left arrow)" aria-label="Previous scene" disabled>←</button><button id="next" title="Next scene (right arrow)" aria-label="Next scene" disabled>→</button></div></div>
+</div>
+<section><div class="row"><h3>Scenes</h3><span class="counter" id="total"></span></div><div id="gallery" aria-label="Scene gallery"></div></section>
+<section id="logSection" hidden><div class="row"><h3>Run logs</h3><span class="counter">Newest first · <span class="interval">Refresh every 60 s</span></span></div><div id="logs"></div></section>
+</main>
+<footer><span>Ares · 4:3 presentation</span><span>← → Change scene &nbsp; / &nbsp; Space Play or pause</span></footer>
 <script>
-const el=id=>document.getElementById(id);
-async function refresh(){try{const r=await fetch('status.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw Error();const d=await r.json();el('state').textContent=d.result;el('phase').textContent=d.stage+' · Ares, controller only';el('bar').value=d.step;el('time').textContent='Last report '+d.time;el('detail').textContent=d.detail;el('vest').textContent=d.items}catch{el('time').textContent='Status temporarily unavailable'}}
-refresh();setInterval(refresh,60000)
-</script></html>
+'use strict';
+const $=id=>document.getElementById(id);
+const make=(tag,cls,text)=>{const el=document.createElement(tag);if(cls)el.className=cls;if(text!=null)el.textContent=text;return el};
+const set=(id,text)=>{$(id).textContent=text??''};
+const pad=n=>String(n).padStart(2,'0');
+const clock=t=>Math.floor(t/60)+':'+pad(Math.floor(t%60))+'.'+Math.floor(t*10)%10;
+const tone=s=>/fail|error|stopped/i.test(s)?'bad':/complete|passed|ready|success|done/i.test(s)?'good':'';
+let runs=[],runId=null,sceneId=null,region='pal50',view='pair',mediaKey='',galleryKey='',polling=false;
+let videos=[],playing=false,raf=0,end=0,epoch=0,videoScene='',resumeAt=0;
+const current=()=>runs.find(r=>r.id===runId);
+const scenes=()=>current()?.scenes||[];
+const selected=()=>scenes().find(s=>s.id===sceneId);
+function posterFor(scene,key){
+ const list=scenes(),i=list.indexOf(scene);
+ for(let j=i+1;j<list.length&&list[j].kind!=='video';j++)if(list[j][key])return list[j][key];
+ return '';
+}
+const position=()=>scenes().findIndex(s=>s.id===sceneId);
+function group(id,value){
+ for(const b of $(id).querySelectorAll('button'))b.setAttribute('aria-pressed',String(b.dataset.value===value));
+}
+function pause(){
+ playing=false;cancelAnimationFrame(raf);
+ for(const v of videos)v.pause();
+ set('play','Play');
+}
+function displayTime(t){
+ $('seek').value=t;set('elapsed',clock(t));
+}
+function seek(t){
+ t=Math.min(end,Math.max(0,t));
+ for(const v of videos)if(v.readyState>=1)v.currentTime=Math.min(v.duration,t);
+ displayTime(t);
+}
+function sound(){
+ for(const v of videos)v.muted=v.dataset.side!==$('sound').value;
+}
+function ready(){
+ end=videos.length&&videos.every(v=>v.readyState>=1&&isFinite(v.duration))?Math.max(...videos.map(v=>v.duration)):0;
+ $('play').disabled=$('seek').disabled=!end;$('seek').max=end||1;
+ if(end&&resumeAt){seek(resumeAt);resumeAt=0}
+ set('duration',clock(end));set('playState',end?(videos.length===2?'Synchronized':'One recording available'):'Waiting for video');
+}
+// Keep the final frame of a shorter take while its partner finishes.
+function master(){return videos.reduce((a,b)=>a.duration>=b.duration?a:b)}
+function frame(){
+ if(!playing)return;
+ const t=master().currentTime;
+ if(t>=end-.015||master().ended){pause();seek(end);return}
+ for(const v of videos){
+   if(v===master() || t>=v.duration)continue;
+   const delta=t-v.currentTime;
+   if(Math.abs(delta)>.12&&!v.seeking){v.currentTime=t;v.playbackRate=1}
+   else v.playbackRate=Math.abs(delta)>.025?1+Math.sign(delta)*.04:1;
+ }
+ displayTime(t);raf=requestAnimationFrame(frame);
+}
+async function toggle(){
+ if(playing){pause();return}
+ if(!end)return;
+ const generation=epoch;
+ seek(master().currentTime>=end-.05?0:master().currentTime);
+ sound();playing=true;set('play','Pause');
+ try{
+  await Promise.all(videos.filter(v=>v.currentTime<v.duration).map(v=>v.play()));
+  if(generation===epoch&&playing){cancelAnimationFrame(raf);frame()}
+ }catch(e){
+  if(generation===epoch&&playing){pause();set('playState','Playback unavailable. Check the video format.')}
+ }
+}
+function snowSamples(side,device,img){
+ const canvas=document.createElement('canvas');
+ canvas.width=320;canvas.height=240;
+ const ctx=canvas.getContext('2d',{willReadFrequently:true});
+ ctx.drawImage(img,0,0,320,240);
+ const row=$(side+'Light');row.replaceChildren(make('span','',device));
+ for(const rect of [[50,129,48,10],[264,129,35,8],[184,166,36,20]]){
+  const pixels=ctx.getImageData(...rect).data;
+  const rgb=[0,1,2].map(channel=>{
+   const values=[];
+   for(let i=channel;i<pixels.length;i+=4)values.push(pixels[i]);
+   values.sort((a,b)=>a-b);
+   return Math.round((values[values.length/2-1]+values[values.length/2])/2);
+  });
+  const chip=make('span','lightChip',rgb.join(' '));
+  chip.style.borderColor='rgb('+rgb.join(',')+')';row.append(chip);
+ }
+}
+function media(side,url,scene){
+ const container=$(side).querySelector('.frame'),info=side+'Info';
+ container.replaceChildren();set(info,'');
+ const device=side==='left'?'PSX':'N64';
+ if(!url){container.append(make('span','empty','Waiting for '+device+' capture'));return}
+ const film=scene.kind==='video',el=make(film?'video':'img');
+ const generation=epoch;
+ if(film){
+  el.muted=true;el.playsInline=true;el.preload='metadata';el.dataset.side=side;
+  const still=posterFor(scene,side==='left'?'psx':region);
+  if(still)el.poster=still;
+  el.onclick=toggle;
+  el.setAttribute('aria-label',device+' '+scene.title);videos.push(el);
+  el.onloadedmetadata=()=>{if(generation===epoch){set(info,el.videoWidth+' × '+el.videoHeight);ready()}};
+  el.onended=()=>{if(generation===epoch&&playing&&el===master()){pause();seek(end)}};
+ }else{
+  el.alt=device+' · '+scene.title;
+  el.onload=()=>{
+   if(generation!==epoch)return;
+   set(info,el.naturalWidth+' × '+el.naturalHeight);
+   if(!$('lightSamples').hidden)snowSamples(side,device,el);
+  };
+ }
+ el.onerror=()=>{
+   if(generation!==epoch)return;
+   if(film){pause();videos=videos.filter(v=>v!==el);ready()}
+   container.replaceChildren(make('span','empty',device+' capture unavailable'));set(info,'');
+   if(!film||!videos.length)mediaKey='';
+ };
+ container.append(el);el.src=url;
+}
+function renderMedia(scene){
+ const key=JSON.stringify([runId,sceneId,region,scene?.kind,scene?.psx,scene?.[region]]);
+ if(key===mediaKey)return;
+ const id=JSON.stringify([runId,sceneId]);
+ resumeAt=id===videoScene&&videos.length?master().currentTime:0;
+ videoScene=id;mediaKey=key;epoch++;pause();
+ $('lightSamples').hidden=!(runId==='TND-L05-Outpost'&&scene?.id==='roof-image'&&scene.psx&&scene[region]);
+ for(const side of ['left','right'])$(side+'Light').replaceChildren();
+ for(const v of videos){v.removeAttribute('src');v.load()}
+ videos=[];end=0;displayTime(0);
+ $('transport').hidden=scene?.kind!=='video';
+ media('left',scene?.psx,scene);media('right',scene?.[region],scene);ready();
+}
+function choose(id,scroll=true){
+ sceneId=id;paint();
+ if(scroll)$('gallery').querySelector('[aria-current=true]')?.scrollIntoView({block:'nearest',inline:'nearest'});
+}
+function move(step){
+ const list=scenes();
+ if(list.length>1)choose(list[(position()+step+list.length)%list.length].id);
+}
+function gallery(list){
+ const key=JSON.stringify([runId,region,list.map(s=>[s.id,s.title,s.kind,s.psx,s[region]])]);
+ if(key!==galleryKey){
+  galleryKey=key;const offset=$('gallery').scrollLeft;
+  const cards=list.map((s,i)=>{
+   const button=make('button','card'),poster=make('div','poster');
+   button.title=s.title;button.onclick=()=>choose(s.id);
+   const url=s[region]||s.psx;
+   if(s.kind==='video'){
+    const thumb=posterFor(s,region)||posterFor(s,'psx');
+    if(thumb){const image=make('img');image.alt='';image.src=thumb;poster.append(image);poster.classList.add('preview')}
+    else poster.textContent='▶  VIDEO';
+   }
+   else if(url){
+    const img=make('img');img.alt='';img.loading='lazy';img.onerror=()=>img.replaceWith('Unavailable');img.src=url;poster.append(img);
+   }else poster.textContent='Pending';
+   poster.append(make('span','',pad(i+1)));button.append(poster,make('strong','',s.title));return button;
+  });
+  $('gallery').replaceChildren(...cards);$('gallery').scrollLeft=offset;
+ }
+ Array.from($('gallery').children).forEach((el,i)=>el.setAttribute('aria-current',String(list[i].id===sceneId)));
+}
+let replayLogs=[];
+function showMission(run){
+ if(run?.id==='TND-L05-Outpost'){
+  const log=replayLogs.find(x=>x.title===run.title+' · PAL50');
+  $('mission').hidden=!log;
+  if(!log)return;
+  const phases=['Preparing replay','Loading','Briefing','Snowfield','Security card','Fence','Helipad and dish','Airstrike','Ski gate','Downhill','Mission results'];
+  const checks=[/loading before/,/film start|film frame/,/grounded|pad tick/,/stage 0/,/stage 1/,/stage 2/,/stage 3/,/stage 4/,/ski tick|stage 5/,/controller mission completed|Ares mission verified/];
+  let phase=0,detail='';
+  for(const line of log.lines){
+   checks.forEach((re,i)=>{if(re.test(line))phase=Math.max(phase,i+1)});
+   const tick=line.match(/Outpost (ski|pad) tick (\d+)/);
+   if(tick)detail=(tick[1]==='ski'?'Ski':'Gameplay')+' tick '+tick[2];
+  }
+  $('milestones').max=phases.length;
+  $('milestones').value=phase+1;
+  set('objective',run.status+' · '+phases[phase]);set('health',detail);
+  return;
+ }
+ $('milestones').max=9;
+ const log=replayLogs.find(x=>x.title===run?.title+' · PAL50 controller playthrough');
+ $('mission').hidden=!log;
+ if(!log)return;
+ const goals=['Recover the utility key','Activate the roof lift','Find the elevator key','Return to the lift','Enter the inner sanctum','Destroy the weapon crates','Retrieve the data disk','Shoot the escape glass','Mission complete'];
+ let stage=-1,health='';
+ for(const line of log.lines){
+  const m=line.match(/stage (\d+)/);
+  if(m)stage=Number(m[1]);
+  const stats=line.match(/hp (\d+) kills (\d+)/);
+  if(stats)health='Health '+stats[1]+' · Kills '+stats[2];
+ }
+ if(log.status==='Passed')stage=8;
+ set('objective',log.status+' · '+(goals[stage]||'Waiting for gameplay'));
+ $('milestones').value=stage+1;
+ set('health',health);
+}
+function paint(){
+ const run=current(),list=scenes(),s=selected(),i=position();
+ showMission(run);
+ const pairs=list.filter(f=>f.psx&&f[region]).length;
+ set('status',run?.status||'Pending');$('status').className='tag '+tone(run?.status);
+ set('runNote',run?.notes);set('count',pairs+' / '+list.length+' paired');
+ $('progress').max=list.length||1;$('progress').value=pairs;
+ set('total',list.length+' scene'+(list.length===1?'':'s'));
+ set('title',s?.title||'Waiting for captures');set('sceneNote',s?.note);
+ set('index',i<0?'':pad(i+1)+' / '+pad(list.length));
+ set('rightLabel','N64 · '+region.toUpperCase());
+ $('prev').disabled=$('next').disabled=list.length<2;
+ group('regions',region);group('mode',view);
+ $('stage').classList.toggle('wipe',view==='wipe');
+ renderMedia(s);gallery(list);
+}
+function selectRun(id){
+ runId=id;sceneId=scenes()[0]?.id??null;
+ if(!scenes().some(s=>s[region])&&scenes().some(s=>s[region==='pal50'?'pal60':'pal50']))region=region==='pal50'?'pal60':'pal50';
+}
+function logs(data){
+ $('logSection').hidden=!data.length;
+ const box=$('logs');
+ const cards=new Map(Array.from(box.children,card=>[card.dataset.title,card]));
+ data.forEach((log,i)=>{
+  let entry=cards.get(log.title);cards.delete(log.title);
+  if(!entry){
+   entry=make('details');entry.open=true;entry.dataset.title=log.title;
+   const summary=make('summary');summary.append(make('span'),make('span','tag'));
+   entry.append(summary,make('pre'));box.append(entry);
+  }
+  if(box.children[i]!==entry)box.insertBefore(entry,box.children[i]||null);
+  const [summary,pre]=entry.children;
+  summary.firstChild.textContent=log.title;summary.lastChild.textContent=log.status;
+  summary.lastChild.className='tag '+tone(log.status);
+  const lines=(log.lines||[]).slice().reverse().join('\n');
+  if(lines!==pre.textContent){
+   const previous=pre.scrollTop, height=pre.scrollHeight;
+   pre.textContent=lines;
+   pre.scrollTop=previous<=12?0:previous+pre.scrollHeight-height;
+  }
+ });
+ for(const card of cards.values())card.remove();
+}
+let boardKey='';
+function projectBoard(data){
+ if(!data)return;
+ const key=JSON.stringify(data);
+ if(key===boardKey)return;
+ if(!boardKey){
+  for(const panel of document.querySelectorAll('#board details'))
+   panel.open=window.innerWidth>850;
+ }
+ boardKey=key;$('board').hidden=false;
+ const date=ms=>new Date(ms).toLocaleString('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
+ const last=data.updates[0];
+ $('news').replaceChildren(...(last?[make('strong','',last.label+' · '+last.state),make('span','',last.event),make('small','',date(last.time))]:[make('span','','Waiting for a test run')]));
+ for(const id of ['done','todo']){
+  set(id+'Count',data[id].length);
+  $(id+'List').replaceChildren(...data[id].map(text=>make('li','',text)));
+ }
+
+}
+async function refresh(){
+ if(polling)return;
+ polling=true;
+ const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),9000);
+ try{
+  const response=await fetch('data.json',{cache:'no-store',signal:controller.signal});
+  if(!response.ok)throw Error('Unavailable');
+  const data=await response.json();
+  if(!Array.isArray(data.runs))throw Error('Invalid data');
+  const report=await fetch('status.json',{cache:'no-store',signal:controller.signal});
+  if(report.ok){
+   const test=await report.json();
+   const latest=data.board.updates[0];
+   latest.state=test.result;
+   latest.event=test.stage+' · '+test.detail+' '+test.items;
+   const time=Date.parse(test.time);
+   if(Number.isFinite(time))latest.time=time;
+  }
+  projectBoard(data.board);
+  replayLogs=data.logs||[];
+  runs=data.runs;
+  if(!current()){
+   const query=new URLSearchParams(location.search),id=query.get('run');
+   selectRun(runs.find(r=>r.id===id)?.id??runs[0]?.id??null);
+   if(id===runId && scenes().some(s=>s.id===query.get('scene')))sceneId=query.get('scene');
+  }
+  else if(!selected())sceneId=scenes()[0]?.id??null;
+  const run=$('run');
+  const choices=JSON.stringify(runs.map(r=>[r.id,r.title]));
+  if(run.dataset.choices!==choices){
+   run.dataset.choices=choices;
+   run.replaceChildren(...(runs.length?runs.map((r,i)=>new Option(r.title,String(i))):[new Option('Waiting for a run')]));
+  }
+  run.disabled=!runs.length;run.selectedIndex=Math.max(0,runs.indexOf(current()));
+  paint();logs(data.logs||[]);
+  const stamp=new Date(data.updated);
+  set('updated',isNaN(stamp)?data.updated:'Updated '+stamp.toLocaleTimeString('en-GB'));$('updated').title=data.updated;
+  set('connection',automatic?'Live':'Paused');$('connection').classList.remove('offline');
+ }catch(error){
+  set('connection',automatic?'Retrying':'Offline');$('connection').classList.add('offline');
+ }finally{clearTimeout(timer);polling=false}
+}
+$('run').onchange=e=>{selectRun(runs[e.target.selectedIndex].id);history.replaceState(null,'','?run='+encodeURIComponent(runId));paint()};
+$('mode').onclick=e=>{if(e.target.dataset.value){view=e.target.dataset.value;paint()}};
+$('regions').onclick=e=>{if(e.target.dataset.value){region=e.target.dataset.value;paint()}};
+$('split').oninput=e=>$('stage').style.setProperty('--split',e.target.value+'%');
+$('prev').onclick=()=>move(-1);$('next').onclick=()=>move(1);
+$('play').onclick=toggle;$('sound').onchange=sound;$('seek').oninput=e=>seek(+e.target.value);
+document.addEventListener('keydown',e=>{
+ if(e.altKey||e.ctrlKey||e.metaKey||e.target.matches('input,select,textarea,summary'))return;
+ if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();move(e.key==='ArrowLeft'?-1:1)}
+ if(e.code==='Space'&&!e.target.matches('button')&&!$('transport').hidden){e.preventDefault();toggle()}
+});
+const refreshSeconds=60;
+let automatic=true,refreshTimer;
+try{automatic=localStorage.getItem('outpost.autoRefresh')!=='off'}catch{}
+function configureRefresh(){
+ clearInterval(refreshTimer);
+ $('autoRefresh').setAttribute('aria-pressed',String(automatic));
+ set('autoRefresh','Auto-refresh '+(automatic?'On':'Off'));
+ for(const label of document.querySelectorAll('.interval'))
+  label.textContent=automatic?'Refresh every '+refreshSeconds+' s':'Refresh paused';
+ if(automatic){
+  refreshTimer=setInterval(refresh,refreshSeconds*1000);
+  refresh();
+ }else set('connection','Paused');
+}
+$('autoRefresh').onclick=()=>{
+ automatic=!automatic;
+ try{localStorage.setItem('outpost.autoRefresh',automatic?'on':'off')}catch{}
+ configureRefresh();
+};
+configureRefresh();
+if(!automatic)refresh();
+</script>
+</body>
+</html>
