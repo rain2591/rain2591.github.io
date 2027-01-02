@@ -13,11 +13,11 @@
 details{border-top:1px solid #364154;padding:16px 0}summary{cursor:pointer;font-weight:700;font-size:1.2rem}summary b{color:#ffa878;float:right;font:14px monospace;padding-top:8px}li{margin:10px 0}#progress a{text-decoration:underline;text-underline-offset:4px}.proof{margin:24px 0}.proof img{aspect-ratio:4/3;width:100%}
 </style>
 <header><strong><svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true"><path d="M21 20c1 4-6 5-6 0 0-8 12-8 12 0 0 12-18 12-18 0 0-17 25-17 25 0 0 21-32 21-32 0C2 8 13 1 24 2" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>SEGA DREAMCAST</strong><nav><a href="#scenes">Scenes</a> · <a href="#controls">Controls</a> · <a href="#progress">Progress</a></nav><button id="refresh">Auto refresh · 30 min</button></header>
-<main><section class="grid hero"><div><small>UNOFFICIAL HOMEBREW PROJECT</small><h1>TOMORROW<br>NEVER DIES</h1><p><b>Military Outpost &nbsp; / &nbsp; Arms Bazaar</b></p><p>Two missions have reached the finish in Flycast. Escape the outpost on skis or cross the arms bazaar and take off in the MiG.</p><small>640 × 480 &nbsp; / &nbsp; 30 FPS TARGET</small></div>
-<figure><img src="dc/stride.png" alt="Bond approaching a guard in the snow"><figcaption>FLYCAST &nbsp; / &nbsp; DREAMCAST BUILD B61BC99DB02D</figcaption></figure></section>
+<main><section class="grid hero"><div><small>UNOFFICIAL HOMEBREW PROJECT</small><h1>TOMORROW<br>NEVER DIES</h1><p><b>Military Outpost &nbsp; / &nbsp; Arms Bazaar</b></p><p>Fight through Military Outpost, descend on foot and parachute to safety. In Arms Bazaar, recover the cockpit key and escape in the MiG.</p><small>640 × 480 &nbsp; / &nbsp; 30 FPS TARGET</small></div>
+<figure><img src="dc/stride.png" alt="Bond approaching a guard in the snow"><figcaption>FLYCAST &nbsp; / &nbsp; EARLIER BUILD B61BC99DB02D</figcaption></figure></section>
 <section id="scenes"><small>01 &nbsp; / &nbsp; 4:3 CAPTURES</small><h2>Scenes</h2><p>Compare the opening view, or select a moment from the Dreamcast controller test. Look for the burning drum and drifting snow. The original comparison below shows an earlier build.</p>
 <div class="grid proof"><figure><img src="dc/bazaar-finish.png" alt="The MiG climbing over the snowy airfield at mission completion"><figcaption>02 / ARMS BAZAAR · TAKEOFF</figcaption></figure>
-<figure><img src="dc/ski-finish.png" alt="Military Outpost completion after the ski run"><figcaption>01 / MILITARY OUTPOST · SKI FINISH</figcaption></figure></div>
+<figure><img src="dc/ski-finish.png" alt="Military Outpost completion after the ski run"><figcaption>ARCHIVE / EARLIER SKI FINISH</figcaption></figure></div>
 <div class="grid proof"><figure><img loading="lazy" src="dc/tank.png" alt="Hazard-striped fuel tank beside the airfield"><figcaption>ARMS BAZAAR / BEFORE FIRING</figcaption></figure>
 <figure><img loading="lazy" src="dc/blast.png" alt="Airfield tank exploding after rifle fire"><figcaption>ARMS BAZAAR / AFTER IMPACT</figcaption></figure></div>
 <h3>Earlier Outpost comparisons</h3><nav id="pick"></nav><br><div class="grid" id="pair"><figure id="ref"><img src="dc/reference.png" alt="Original PlayStation snowfield"><figcaption>PLAYSTATION &nbsp; / &nbsp; SNOWFIELD ENTRY</figcaption></figure>
@@ -26,6 +26,12 @@ details{border-top:1px solid #364154;padding:16px 0}summary{cursor:pointer;font-
 <div><img id="lcd" src="dc/objective.png" alt="VMU preview, reach security gate"><p><b>Mission objectives on the VMU</b></p><p>This preview uses the same 48 × 32 bitmap as the game. The objective stays on the TV for players without a VMU. Physical LCD testing is pending.</p></div></section>
 <section id="progress"><small>03 &nbsp; / &nbsp; DEVELOPMENT LOG</small><h2>Progress</h2>
 <p>2 January 2027 · Flycast · 640 × 480 · 30 FPS target</p>
+<h3>Two-mission demo · DC-270102-193825</h3>
+<p>Flycast completed six objectives per mission with the briefing watched and skipped. Both VMU saves passed verification. Controller runs used no route assistance. Outpost took three retries per run. Arms Bazaar took none.</p>
+<div class="grid proof"><div><h3>Downhill camera</h3><p>The camera now tries nine viewpoints. In 30,624 test positions, the player disappeared 1,265 times, down from 2,353. A ridge can still cover the player’s legs.</p></div>
+<div><h3>Controller timing</h3><p>Quick sidesteps now take priority over an earlier turn. The skipped replay needed one extra controller poll at the doors. Only one of three timings tested on each path reached extraction.</p></div>
+<div><h3>Classic HD textures</h3><p>All 125 demo texture pages passed checksum checks. The demo uses 99 pages at 128 × 128 and 26 at 256 × 256, all uncompressed. The full-game catalogue passed validation. In-game coverage and visual quality still need review.</p></div>
+<div><h3>Frame pacing</h3><p>At 640 × 480 the four runs averaged 29.96–29.98 FPS. The slowest 30-frame stretch averaged 28.30 FPS. Physical Dreamcast testing is pending.</p></div></div>
 <details id="milestoneStatus" open><summary>Milestones <b>A · B · C</b></summary><ul>
 <li><strong>A · Military Outpost</strong> — Both briefing paths reached Mission Complete after the downhill escape.</li>
 <li><strong>B · Arms Bazaar</strong> — The controller test photographed all three targets, opened the gate, recovered the cockpit key and took off in the MiG.</li>
@@ -36,7 +42,9 @@ details{border-top:1px solid #364154;padding:16px 0}summary{cursor:pointer;font-
 <li>Added guard reactions to footsteps, gunfire and bouncing brass. Spent magazines and casings settle on the ground.</li>
 <li>Added a six-sided skybox and extended the view for large landmarks. Both outdoor missions share drifting snow, moving clouds and a sun halo.</li>
 <li>Verified the Bazaar tank blast in Flycast and checked collision removal in a separate simulation test.</li></ul></details>
-<details><summary>Still to do <b>4</b></summary><ul>
+<details><summary>Still to do <b>6</b></summary><ul>
+<li>Reduce ridge obstruction and test a wider range of controller timings.</li>
+<li>Review texture seams, the yellow object beside the MiG and frame-rate dips.</li>
 <li>Finish a full Tower run and verify the weapon crates during gameplay.</li>
 <li>Check animation coverage and distant texture shimmer in motion against the PlayStation version.</li>
 <li>Integrate the remaining campaign missions and their assets.</li>
