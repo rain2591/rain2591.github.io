@@ -10,26 +10,46 @@
 .logos a:hover{filter:brightness(1.25);transform:translateY(-2px)}
 #tools p{font-size:15px;max-width:78ch}
 @media(max-width:680px){.logos{gap:6px}.logos a{min-height:50px}.logos img{height:auto}}
+details{border-top:1px solid #364154;padding:16px 0}summary{cursor:pointer;font-weight:700;font-size:1.2rem}summary b{color:#ffa878;float:right;font:14px monospace;padding-top:8px}li{margin:10px 0}#progress a{text-decoration:underline;text-underline-offset:4px}.proof{margin:24px 0}.proof img{aspect-ratio:4/3;width:100%}
 </style>
 <header><strong><svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true"><path d="M21 20c1 4-6 5-6 0 0-8 12-8 12 0 0 12-18 12-18 0 0-17 25-17 25 0 0 21-32 21-32 0C2 8 13 1 24 2" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>SEGA DREAMCAST</strong><nav><a href="#scenes">Scenes</a> · <a href="#controls">Controls</a> · <a href="#progress">Progress</a></nav><button id="refresh">Auto refresh · 30 min</button></header>
-<main><section class="grid hero"><div><small>UNOFFICIAL HOMEBREW PROJECT</small><h1>TOMORROW<br>NEVER DIES</h1><p><b>01 &nbsp; / &nbsp; Military Outpost</b></p><p>A third-person adventure for Sega Dreamcast. The first playable section takes Bond across the snowfield towards the security gate.</p><small>640 × 480 &nbsp; / &nbsp; 30 FPS TARGET</small></div>
+<main><section class="grid hero"><div><small>UNOFFICIAL HOMEBREW PROJECT</small><h1>TOMORROW<br>NEVER DIES</h1><p><b>Military Outpost &nbsp; / &nbsp; Arms Bazaar</b></p><p>Two missions have reached the finish in Flycast. Escape the outpost on skis or cross the arms bazaar and take off in the MiG.</p><small>640 × 480 &nbsp; / &nbsp; 30 FPS TARGET</small></div>
 <figure><img src="dc/stride.png" alt="Bond approaching a guard in the snow"><figcaption>FLYCAST &nbsp; / &nbsp; DREAMCAST BUILD B61BC99DB02D</figcaption></figure></section>
-<section id="scenes"><small>01 &nbsp; / &nbsp; 4:3 CAPTURES</small><h2>Scenes</h2><p>Compare the opening view, or select a moment from the Dreamcast controller test. Look for the burning drum and drifting snow. The gate and lighting are still in development.</p>
-<nav id="pick"></nav><br><div class="grid" id="pair"><figure id="ref"><img src="dc/reference.png" alt="Original PlayStation snowfield"><figcaption>PLAYSTATION &nbsp; / &nbsp; SNOWFIELD ENTRY</figcaption></figure>
+<section id="scenes"><small>01 &nbsp; / &nbsp; 4:3 CAPTURES</small><h2>Scenes</h2><p>Compare the opening view, or select a moment from the Dreamcast controller test. Look for the burning drum and drifting snow. The original comparison below shows an earlier build.</p>
+<div class="grid proof"><figure><img src="dc/bazaar-finish.png" alt="The MiG climbing over the snowy airfield at mission completion"><figcaption>02 / ARMS BAZAAR · TAKEOFF</figcaption></figure>
+<figure><img src="dc/ski-finish.png" alt="Military Outpost completion after the ski run"><figcaption>01 / MILITARY OUTPOST · SKI FINISH</figcaption></figure></div>
+<div class="grid proof"><figure><img loading="lazy" src="dc/tank.png" alt="Hazard-striped fuel tank beside the airfield"><figcaption>ARMS BAZAAR / BEFORE FIRING</figcaption></figure>
+<figure><img loading="lazy" src="dc/blast.png" alt="Airfield tank exploding after rifle fire"><figcaption>ARMS BAZAAR / AFTER IMPACT</figcaption></figure></div>
+<h3>Earlier Outpost comparisons</h3><nav id="pick"></nav><br><div class="grid" id="pair"><figure id="ref"><img src="dc/reference.png" alt="Original PlayStation snowfield"><figcaption>PLAYSTATION &nbsp; / &nbsp; SNOWFIELD ENTRY</figcaption></figure>
 <figure><img id="shot" src="dc/idle.png" alt="Dreamcast snowfield"><figcaption id="label">DREAMCAST &nbsp; / &nbsp; SNOWFIELD ENTRY</figcaption></figure></div></section>
 <section id="controls" class="grid"><div><small>02 &nbsp; / &nbsp; CONTROLLER</small><h2>On foot</h2><dl><dt>Stick · Hold X to strafe</dt><dd>Move and turn. Use D-pad left or right to sidestep.</dd><dt>L trigger · R trigger</dt><dd>Aim with the stick and fire with R.</dd><dt>A · B · Y</dt><dd>Interact, use a medkit or designate the radar, and switch weapons.</dd><dt>D-pad up · Down · Start</dt><dd>Reload, toggle crouch and pause.</dd></dl></div>
 <div><img id="lcd" src="dc/objective.png" alt="VMU preview, reach security gate"><p><b>Mission objectives on the VMU</b></p><p>This preview uses the same 48 × 32 bitmap as the game. The objective stays on the TV for players without a VMU. Physical LCD testing is pending.</p></div></section>
-<section id="progress"><small>03 &nbsp; / &nbsp; DEVELOPMENT LOG</small><h2>Progress</h2><article class="grid"><div><h3>Verified in Flycast</h3><p>The disc boots into the on-foot section. The test covers walking, manual aim, firing, pause, resume, reload and strafing. Flycast presented 29.94 FPS during six seconds of movement and 29.93 FPS during three seconds of combat, measured against emulated audio time. Console performance still needs testing.</p>
-<h3>Disc size</h3><p>Compression reduced the prototype from 7.48 MB to 4.57 MB, including the new effects.</p><h3>Rendering</h3><p>KallistiOS runs the game on the SH-4. PowerVR draws the world using 128 × 128 textures upscaled from the HD Remastered artwork. The first EnginePVR effects use particle motion adapted from Engine64 for drifting snow and sparks. The loader decompresses the world in 32 KiB chunks.</p></div>
-<div><h3>Converted locally</h3><p>19 SFD movies, 56 stereo tracks and 923 sound effects have been converted. The current disc uses Vectra for ten Yamaha ADPCM effects and a MORT vocal clip. It also uses Vectra Space for positional guard sounds. Movie and soundtrack playback are still in development.</p>
-<h3>Next checks</h3><p>Resolve outstanding texture palettes, verify gate and tower interactions, and connect the ski section. A complete mission run and tests on a Dreamcast with a VMU are pending.</p></div></article></section><section id="tools"><small>04 &nbsp; / &nbsp; DEVELOPMENT TOOLS</small>
+<section id="progress"><small>03 &nbsp; / &nbsp; DEVELOPMENT LOG</small><h2>Progress</h2>
+<p>2 January 2027 · Flycast · 640 × 480 · 30 FPS target</p>
+<details id="milestoneStatus" open><summary>Milestones <b>A · B · C</b></summary><ul>
+<li><strong>A · Military Outpost</strong> — Both briefing paths reached Mission Complete after the downhill escape.</li>
+<li><strong>B · Arms Bazaar</strong> — The controller test photographed all three targets, opened the gate, recovered the cockpit key and took off in the MiG.</li>
+<li><strong>C · CMGN Tower</strong> — Movement and combat checked. Full playthrough pending.</li></ul></details>
+<details><summary>Completed <b>5</b></summary><ul>
+<li>Recorded both mission finishes with ordinary Dreamcast controls and no route assistance.</li>
+<li>Added directional movement and blended weapon actions across the three playable missions.</li>
+<li>Added guard reactions to footsteps, gunfire and bouncing brass. Spent magazines and casings settle on the ground.</li>
+<li>Added a six-sided skybox and extended the view for large landmarks. Both outdoor missions share drifting snow, moving clouds and a sun halo.</li>
+<li>Verified the Bazaar tank blast in Flycast and checked collision removal in a separate simulation test.</li></ul></details>
+<details><summary>Still to do <b>4</b></summary><ul>
+<li>Finish a full Tower run and verify the weapon crates during gameplay.</li>
+<li>Check animation coverage and distant texture shimmer in motion against the PlayStation version.</li>
+<li>Integrate the remaining campaign missions and their assets.</li>
+<li>Measure performance on a physical Dreamcast and check the VMU display.</li></ul></details>
+<p><a href="https://github.com/rain2591/Outpost-Progress">Browse the Dreamcast source on GitHub ↗</a></p></section>
+<section id="tools"><small>04 &nbsp; / &nbsp; DEVELOPMENT TOOLS</small>
 <div class="logos">
 <a href="https://github.com/KallistiOS/KallistiOS"><img src="brand/kallistios.svg" alt="KallistiOS SDK"></a>
 <a href="#enginepvr"><img src="brand/enginepvr.svg" alt="EnginePVR"></a>
 <a href="#vectra"><img src="brand/vectra.svg" alt="Vectra"></a>
 </div>
 <p><b>KallistiOS 2.2.1</b> provides the Dreamcast drivers for PowerVR graphics, AICA audio, the controller and the VMU.</p>
-<p id="enginepvr"><b>EnginePVR</b> is our Dreamcast port of Mariano Alvarez’s <a href="https://github.com/zoncabe/engine64">Engine64 ↗</a>. The full engine port is in progress. The current build uses a custom PowerVR renderer.</p>
+<p id="enginepvr"><b>EnginePVR</b> is our Dreamcast port of Mariano Alvarez’s <a href="https://github.com/zoncabe/engine64">Engine64 ↗</a>. The game uses its particle renderer and motion routines alongside a custom PowerVR renderer.</p>
 <p id="vectra"><b>Vectra for Dreamcast</b> prepares sound banks, speech, stereo ambience and SFD movies. The standard video profile pairs 320 × 240 pictures at 30 FPS with stereo ADX audio.</p>
 </section></main>
 <footer>Independent fan project · No game files distributed <a href="https://github.com/flyinghead/flycast">Tested with Flycast ↗</a></footer>
